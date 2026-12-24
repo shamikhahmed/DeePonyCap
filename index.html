@@ -73,7 +73,6 @@
   <div id="ob1"><div class="cap-poster cap-poster--page"><img class="cap-poster__art" src="assets/welcome.webp" alt="" width="900" height="1440"><div class="cap-poster__copy"><p class="cap-poster__name">DeePonyCap</p><h1 class="cap-poster__line">Every little one has a home.</h1><p class="cap-poster__sub">Track your figures, shelves and wishlist. It all stays on this device.</p><button type="button" class="cap-poster__go" onclick="OB.next(2)">Start my collection</button><button type="button" class="cap-poster__alt" onclick="OB.finish(true)">Skip intro</button></div></div></div>
   <div class="onboard-card" id="ob2" style="display:none">
     <div class="onboard-dots"><i></i><i class="on"></i><i></i></div>
-    <div class="onboard-emoji">🌟💖</div>
     <h1>What's your name?</h1>
     <div class="fg" style="text-align:left">
       <label class="fl">Collector name</label>
@@ -90,11 +89,10 @@
   </div>
   <div class="onboard-card" id="ob3" style="display:none">
     <div class="onboard-dots"><i></i><i></i><i class="on"></i></div>
-    <div class="onboard-emoji">🎉🌈</div>
     <h1>You're all set!</h1>
     <p>Add your first figure to get started.</p>
     <div class="ob-actions">
-      <button class="btn-p shimmer" onclick="OB.finish(false)">Add My First Pony 🦄</button>
+      <button class="btn-p shimmer" onclick="OB.finish(false)">Add my first pony</button>
       <button class="btn-g" onclick="OB.finish(true)">Skip for now — explore first</button>
       <button class="btn-g" onclick="OB.back(2)">← Back</button>
     </div>
@@ -116,8 +114,7 @@
   <div class="main" id="main" role="main">
     <div class="demo-banner" id="demoBanner" style="display:none" role="status">
       <div class="demo-banner-inner">
-        <span class="demo-banner-icon" aria-hidden="true">✨</span>
-        <p><strong>Sample data</strong> — explore freely. Your real collection stays separate.</p>
+        <p><strong>Sample data.</strong> Yours stays separate.</p>
         <button type="button" class="demo-banner-close" onclick="DemoUI.dismissBanner()" aria-label="Dismiss demo banner">✕</button>
       </div>
     </div>

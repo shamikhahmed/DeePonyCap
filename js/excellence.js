@@ -96,7 +96,7 @@ const Excellence = (() => {
     }
     (S.wishlist || []).slice(0, 3).forEach(w => {
       if (!S.ponies.some(p => p.name.toLowerCase() === w.name.toLowerCase() && ponySeries(p).toLowerCase() === ponySeries(w).toLowerCase())) {
-        out.push({ type: 'wishlist', title: w.name, sub: `${ponySeries(w)} · ${w.priority}`, id: w.id });
+        out.push({ type: 'wishlist', title: w.name, sub: `${ponySeries(w)} · ${{ must: 'Must have', want: 'Want', someday: 'Someday' }[w.priority] || w.priority}`, id: w.id });
       }
     });
     return out.slice(0, 5);
@@ -105,12 +105,12 @@ const Excellence = (() => {
   function extendAchievements() {
     if (!window.Achievements) return;
     const extra = [
-      { id: 'first_fav', ic: '❤️', t: 'First Favourite — marked a fave', test: () => S.ponies.some(p => p.isFavourite) },
-      { id: 'first_orig', ic: '✨', t: 'First Original — not an extra', test: () => S.ponies.some(p => p.isOriginal) },
-      { id: 'first_mint', ic: '🌟', t: 'Mint Condition — first mint pony', test: () => S.ponies.some(p => p.condition === 'mint') },
-      { id: 'ten', ic: '🔟', t: 'Growing Stable — 10 ponies', test: () => S.ponies.length >= 10 },
-      { id: 'twentyfive', ic: '📦', t: 'Packed Stable — 25 ponies', test: () => S.ponies.length >= 25 },
-      { id: 'series3', ic: '🌈', t: 'Series starter — 3 ponies in one series', test: () => {
+      { id: 'first_fav', ic: 'heart', t: 'First Favourite — marked a fave', test: () => S.ponies.some(p => p.isFavourite) },
+      { id: 'first_orig', ic: 'sparkles', t: 'First Original — not an extra', test: () => S.ponies.some(p => p.isOriginal) },
+      { id: 'first_mint', ic: 'star', t: 'Mint Condition — first mint pony', test: () => S.ponies.some(p => p.condition === 'mint') },
+      { id: 'ten', ic: 'layers', t: 'Growing Stable — 10 ponies', test: () => S.ponies.length >= 10 },
+      { id: 'twentyfive', ic: 'package', t: 'Packed Stable — 25 ponies', test: () => S.ponies.length >= 25 },
+      { id: 'series3', ic: 'palette', t: 'Series starter — 3 ponies in one series', test: () => {
         const counts = {};
         S.ponies.forEach(p => {
           const s = ponySeries(p);
@@ -118,15 +118,15 @@ const Excellence = (() => {
         });
         return Object.values(counts).some(n => n >= 3);
       }},
-      { id: 'tiny3', ic: '👶', t: 'Tiny collector — 3+ mini figures', test: () =>
+      { id: 'tiny3', ic: 'baby', t: 'Tiny collector — 3+ mini figures', test: () =>
         S.ponies.filter(p => p.size === 'mini').length >= 3 },
-      { id: 'accessory3', ic: '🎀', t: 'Accessory Expert — 3+ items', test: () => (S.accessories || []).length >= 3 },
-      { id: 'wishmaster', ic: '💫', t: 'Wishlist Master — 10+ dreams', test: () => S.wishlist.length >= 10 },
-      { id: 'shelf_org', ic: '🗂️', t: 'Shelf Organizer — 5+ shelves', test: () =>
+      { id: 'accessory3', ic: 'ribbon', t: 'Accessory Expert — 3+ items', test: () => (S.accessories || []).length >= 3 },
+      { id: 'wishmaster', ic: 'moon', t: 'Wishlist Master — 10+ dreams', test: () => S.wishlist.length >= 10 },
+      { id: 'shelf_org', ic: 'folder', t: 'Shelf Organizer — 5+ shelves', test: () =>
         new Set(S.ponies.map(p => p.shelf).filter(Boolean)).size >= 5 },
-      { id: 'photo1', ic: '📷', t: 'Photographer — first pony photo', test: () =>
+      { id: 'photo1', ic: 'camera', t: 'Photographer — first pony photo', test: () =>
         S.ponies.some(p => ponyPhoto(p)) },
-      { id: 'veteran', ic: '🏅', t: 'Collector Veteran — 2+ years', test: () => {
+      { id: 'veteran', ic: 'medal', t: 'Collector Veteran — 2+ years', test: () => {
         const since = S.collector?.since;
         if (!since) return false;
         return (Date.now() - new Date(since).getTime()) > 730 * 86400000;
@@ -143,7 +143,7 @@ const Excellence = (() => {
       <div class="section-title">Collection insights</div>
       <div class="insight-grid">
         <div class="insight-cell"><span class="insight-k">Top series</span><strong>${ins.topGen.label ? Render.esc(ins.topGen.label) : '—'} (${ins.topGen.c})</strong></div>
-        <div class="insight-cell"><span class="insight-k">Fave series</span><strong>${ins.favGen.label ? Render.esc(ins.favGen.label) : '—'} (${ins.favGen.c} ❤️)</strong></div>
+        <div class="insight-cell"><span class="insight-k">Fave series</span><strong>${ins.favGen.label ? Render.esc(ins.favGen.label) : '—'} (${ins.favGen.c})</strong></div>
         <div class="insight-cell"><span class="insight-k">Top shelf</span><strong>${ins.topShelf ? E(ins.topShelf[0]) + ' (' + ins.topShelf[1] + ')' : '—'}</strong></div>
         <div class="insight-cell"><span class="insight-k">Originals</span><strong>${ins.origPct}% (${ins.orig}/${ins.n})</strong></div>
         <div class="insight-cell"><span class="insight-k">Wishlist progress</span><strong>${ins.wishOwned}/${ins.wishTotal} (${ins.wishPct}%)</strong></div>
@@ -267,7 +267,7 @@ ${pages || '<p style="text-align:center;padding:40mm">No ponies in collection ye
     const emoji = PONY_PLACEHOLDER;
     const linkedAcc = (S.accessories || []).filter(a => (a.ponyIds || []).includes(id));
     const milestones = [];
-    if (p.isFavourite) milestones.push('❤️ Favourite');
+    if (p.isFavourite) milestones.push('Favourite');
     if (p.isMostPlayed) milestones.push('Most played');
     if (p.isOriginal) milestones.push('Original');
     if (p.condition === 'mint') milestones.push('Mint');

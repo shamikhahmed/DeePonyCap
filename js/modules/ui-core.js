@@ -126,11 +126,11 @@ const UI = {
       <div class="fg"><label class="fl" for="formCutie">Cutie mark</label><input class="inp" id="formCutie" value="${Render.esc(f.cutieMark)}" placeholder="Stars, balloons, or none" oninput="formState.cutieMark=this.value"></div>
       <div class="fg"><label class="fl" for="formShelf">Shelf / divider location</label><input class="inp" id="formShelf" list="shelfDL" value="${Render.esc(f.shelf)}" oninput="formState.shelf=this.value"><datalist id="shelfDL">${shelfList}</datalist></div>
       <div class="fg"><span class="fl" id="formOrigLbl">Original or Extra</span><div class="toggle-row" role="group" aria-labelledby="formOrigLbl">
-        <button type="button" class="opt${f.isOriginal?' on':''}" onclick="UI.setForm('isOriginal',true)">Original ✓</button>
+        <button type="button" class="opt${f.isOriginal?' on':''}" onclick="UI.setForm('isOriginal',true)">Original</button>
         <button type="button" class="opt${!f.isOriginal?' on':''}" onclick="UI.setForm('isOriginal',false)">Extra</button></div></div>
       <div class="fg"><span class="fl" id="formCondLbl">Condition</span><div class="sel-row" role="group" aria-labelledby="formCondLbl">${cOpts}</div></div>
       <div class="fg"><span class="fl" id="formFavLbl">Favourite?</span><div class="toggle-row" role="group" aria-labelledby="formFavLbl">
-        <button type="button" class="opt${f.isFavourite?' on':''}" onclick="UI.setForm('isFavourite',true)">❤️ Yes</button>
+        <button type="button" class="opt${f.isFavourite?' on':''}" onclick="UI.setForm('isFavourite',true)">Yes</button>
         <button type="button" class="opt${!f.isFavourite?' on':''}" onclick="UI.setForm('isFavourite',false)">No</button></div></div>
       <div class="fg"><span class="fl" id="formPlayLbl">Most Played?</span><div class="toggle-row" role="group" aria-labelledby="formPlayLbl">
         <button type="button" class="opt${f.isMostPlayed?' on':''}" onclick="UI.setForm('isMostPlayed',true)">Yes</button>
@@ -308,7 +308,7 @@ const UI = {
       <button type="button" class="btn-g" style="width:100%;margin-top:8px" onclick="UI.addSoldComp('${id}')">+ Log sold comp</button>` : '';
     this.openSheet(`${Render.sheetHdr(Render.esc(p.name), 'UI.closeSheet()')}
       ${gallery}
-      ${[['Series',`${ponySeries(p)} ${seriesEmoji(ponySeries(p))}`],['Type',TYPE_LABELS[p.type]],['Colour',p.colour],['Size',SIZE_LABELS[p.size]],['Shelf',p.shelf||'—'],['Original',p.isOriginal?'Yes':'Extra'],['Condition',COND_LABELS[p.condition]],['Paid',p.purchaseValue!=null?`$${p.purchaseValue}`:'—'],['Est. Value',p.estimatedValue!=null?`$${p.estimatedValue}`:'—'],['Favourite',p.isFavourite?'❤️':'—'],['Most Played',p.isMostPlayed?'🎮':'—'],['Acquired',formatLocaleDate(p.acquiredDate)],['Notes',p.notes||'—']].map(([k,v])=>`<div class="detail-row"><span>${k}</span><span>${Render.esc(String(v))}</span></div>`).join('')}
+      ${[['Series',ponySeries(p)],['Type',TYPE_LABELS[p.type]],['Colour',p.colour],['Size',SIZE_LABELS[p.size]],['Shelf',p.shelf||'—'],['Original',p.isOriginal?'Yes':'Extra'],['Condition',COND_LABELS[p.condition]],['Paid',p.purchaseValue!=null?`$${p.purchaseValue}`:'—'],['Est. Value',p.estimatedValue!=null?`$${p.estimatedValue}`:'—'],['Favourite',p.isFavourite?'❤️':'—'],['Most Played',p.isMostPlayed?'🎮':'—'],['Acquired',formatLocaleDate(p.acquiredDate)],['Notes',p.notes||'—']].map(([k,v])=>`<div class="detail-row"><span>${k}</span><span>${Render.esc(String(v))}</span></div>`).join('')}
       ${compHtml}
       <div class="detail-actions">
         <button type="button" class="btn-p" onclick="UI.openEdit('${id}')">Edit</button>
@@ -475,7 +475,7 @@ const UI = {
       if ((sn ? s === sn : !s) && !p.isFavourite) { p.isFavourite = true; n++; }
     });
     if (!n) { Toast.show('No ponies to favorite on that shelf'); return; }
-    Store.save(); Render.all(); Achievements.checkAll(false); Toast.show(`Favorited ${n} ponies ❤️`);
+    Store.save(); Render.all(); Achievements.checkAll(false); Toast.show(`Favorited ${n} ponies`);
   },
   async bulkArchiveShelf() {
     const shelf = await CapPrompt({

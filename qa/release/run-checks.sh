@@ -5,7 +5,7 @@
 #   .github/workflows/ci.yml     → jobs verify, finish-matrix
 #   .github/workflows/pages.yml  → job deploy (stage allowlisted site only)
 # Then: full Playwright --retries=0, ios-behaviour-check (WebKit) on staged
-# site, prod-ready audit harness, version coherence @ 4.1.0 / deeponycap-v401.
+# site, prod-ready audit harness, version coherence @ 4.1.1 / deeponycap-v401.
 #
 # Continues after step failures: runs ALL steps, then exits non-zero if any failed.
 #
@@ -16,7 +16,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT"
 
-EXPECTED_VERSION="4.1.0"
+EXPECTED_VERSION="4.1.1"
 EXPECTED_SW="deeponycap-v401"
 STAGE_DIR="$ROOT/_site"
 STAGE_PORT="8881"
@@ -234,7 +234,7 @@ process.exit(ok?0:1);
 fi
 
 # ---------------------------------------------------------------------------
-# 7) Version coherence — 4.1.0 + SW cache match
+# 7) Version coherence — 4.1.1 + SW cache match
 # ---------------------------------------------------------------------------
 if EXPECT_V="$EXPECTED_VERSION" EXPECT_SW="$EXPECTED_SW" run_logged "07-version-coherence" node -e "
 const fs=require('fs');

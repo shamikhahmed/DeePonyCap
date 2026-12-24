@@ -1,3 +1,11 @@
+## [4.1.1] — 2026-12-24 · One object per app
+
+- The map shows each pony's name. Before, only the series could be read.
+- The log says "Figure", "Filly" and "Standard" in plain words, leaves out columns nobody has filled in, and opens a pony with the Enter key.
+- Stats: one clear bar per series, and types now add up to the whole collection. Ponies without a series say "Unsorted", not "0".
+- One line-drawn icon set replaces emoji.
+- The sample-data note no longer covers the unicorn.
+
 ## [4.1.0] — 2026-12-24 · One object per app
 
 - New splash and welcome screens built around an original toy unicorn, modelled and rendered for this app in Blender.

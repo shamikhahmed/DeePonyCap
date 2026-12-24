@@ -11,7 +11,7 @@ function seriesKey(s) {
 function defaultSeriesFromGeneration(gen) {
   const n = Number(gen);
   if (Number.isFinite(n) && n > 0) return `Series ${n}`;
-  if (gen != null && String(gen).trim()) return String(gen).trim();
+  if (!Number.isFinite(n) && gen != null && String(gen).trim()) return String(gen).trim();
   return 'Unsorted';
 }
 
@@ -113,7 +113,7 @@ window.collectionGoalProgress = function(goalId, ponyList) {
   return {
     id: goal.id,
     title: goal.title,
-    emoji: goal.emoji || '✨',
+    emoji: goal.emoji || '',
     series,
     have: have.length,
     total: names.length,

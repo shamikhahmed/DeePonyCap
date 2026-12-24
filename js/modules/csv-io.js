@@ -21,7 +21,7 @@ const Csv = {
     a.href = URL.createObjectURL(blob);
     a.download = `deepony-collection-${new Date().toISOString().slice(0,10)}.csv`;
     a.click();
-    Toast.show('CSV exported 📊');
+    Toast.show('CSV exported');
   },
   import(text) {
     const rows = Csv._parse(text);
@@ -52,7 +52,7 @@ const Csv = {
     }
     Store.save();
     Render.all();
-    Toast.show(`Imported ${added} ponies from CSV ✨`);
+    Toast.show(`Imported ${added} ponies from CSV`);
   },
   /* Whole file at once: quoted cells may hold commas, "" quotes and line breaks. */
   _parse(text) {

@@ -4,8 +4,8 @@ const PhotoPicker = {
     const multi = opts.multiple ? ' multiple' : '';
     return `
       <div class="photo-picker" role="group" aria-label="Add photo">
-        <button type="button" class="photo-pick-btn" onclick="PhotoPicker.open('${prefix}','camera')">📷 Camera</button>
-        <button type="button" class="photo-pick-btn" onclick="PhotoPicker.open('${prefix}','gallery')">🖼️ Gallery</button>
+        <button type="button" class="photo-pick-btn" onclick="PhotoPicker.open('${prefix}','camera')">${uiIcon('camera')} Camera</button>
+        <button type="button" class="photo-pick-btn" onclick="PhotoPicker.open('${prefix}','gallery')">${uiIcon('image')} Gallery</button>
       </div>
       <input type="file" id="${prefix}Cam" accept="image/*" capture="environment" style="display:none" onchange="${handler}"${multi}>
       <input type="file" id="${prefix}Gal" accept="image/*" style="display:none" onchange="${handler}"${multi}>`;

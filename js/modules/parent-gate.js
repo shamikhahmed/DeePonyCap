@@ -27,7 +27,7 @@ const ParentGate = {
     const sub = mode === 'setup'
       ? (ParentGate._setupPin ? 'Confirm your PIN' : 'Choose a 4–6 digit PIN for export & delete')
       : (mode === 'confirm' ? 'Confirm your PIN' : E(title || 'Parent PIN required'));
-    UI.openSheet(`${Render.sheetHdr('🔒 Parent Lock', 'ParentGate.cancel()')}
+    UI.openSheet(`${Render.sheetHdr('Parent Lock', 'ParentGate.cancel()')}
       <div class="pin-sheet">
         <p class="pin-sub">${sub}</p>
         <label class="fl" for="pinInput">PIN</label>
@@ -72,12 +72,12 @@ const ParentGate = {
       ParentGate._setupPin = '';
       UI.closeSheet();
       Render.settings();
-      Toast.show('Parent lock enabled 🔒');
+      Toast.show('Parent lock enabled');
       return;
     }
     if (mode === 'verify') {
       if (!ParentGate.verify(pin)) {
-        Toast.show('Wrong PIN — ask a parent 🔒');
+        Toast.show('Wrong PIN — ask a parent');
         const el = document.getElementById('pinInput');
         if (el) { el.value = ''; el.focus(); }
         return;

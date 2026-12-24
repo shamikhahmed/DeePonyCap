@@ -36,9 +36,9 @@ const StorageHealth = {
     const qMb = (this.quota() / (1024 * 1024)).toFixed(0);
     if (idb) {
       const p = this.pct();
-      if (p >= 90) return { level: 'warn', text: `${mb} MB used · IndexedDB ${qMb} MB quota — export a backup soon` };
-      if (p >= 75) return { level: 'warn', text: `${mb} MB used · IndexedDB storage (${p}% of quota)` };
-      return { level: 'ok', text: `${mb} MB used · IndexedDB (no 5 MB limit) ✨` };
+      if (p >= 90) return { level: 'warn', text: `${mb} MB used of ${qMb} MB. Nearly full: save a backup soon.` };
+      if (p >= 75) return { level: 'warn', text: `${mb} MB used on this device (${p}% full)` };
+      return { level: 'ok', text: `${mb} MB used on this device` };
     }
     const p = this.pct();
     if (p >= 95) return { level: 'critical', text: `${mb} MB / 5 MB — storage critical; export backup & remove photos now` };

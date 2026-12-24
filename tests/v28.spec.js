@@ -35,9 +35,9 @@ test.describe('DeePonyCap v2.8', () => {
     await expect(page.getByRole('button', { name: /Bulk photo import/i })).toBeVisible();
   });
 
-  test('storage shows IndexedDB messaging', async ({ page }) => {
+  test('storage says how much is used on this device', async ({ page }) => {
     await page.getByRole('button', { name: 'Settings' }).click();
     await page.waitForTimeout(600);
-    await expect(page.getByText(/IndexedDB/i).first()).toBeVisible({ timeout: 8000 });
+    await expect(page.getByText(/MB used on this device/i).first()).toBeVisible({ timeout: 8000 });
   });
 });

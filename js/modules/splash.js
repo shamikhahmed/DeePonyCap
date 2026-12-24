@@ -4,12 +4,12 @@ const Stars = {
     const w = document.getElementById('stars');
     if (!w) return;
     w.setAttribute('aria-hidden', 'true');
-    const em = ['✨','⭐','💫','🌟','💖'];
+    
     for (let i = 0; i < 18; i++) {
       const s = document.createElement('span');
       s.className = 'star';
       s.setAttribute('aria-hidden', 'true');
-      s.textContent = em[i % em.length];
+      s.textContent = '✦';
       s.style.left = (Math.random() * 100) + '%';
       s.style.top = (Math.random() * 100) + '%';
       s.style.animationDelay = (Math.random() * 2) + 's';
@@ -83,7 +83,7 @@ const Install = {
         b.className = 'install-banner';
         b.setAttribute('role', 'region');
         b.setAttribute('aria-label', 'Install DeePonyCap');
-        b.innerHTML = '<div class="install-banner-emoji" aria-hidden="true">🦄</div><div class="install-banner-copy"><div class="install-banner-title">Install DeePonyCap</div><div class="install-banner-sub">Works offline. Your collection, always.</div></div><button type="button" class="install-banner-go" aria-label="Install app" onclick="Install._doInstall()">Install</button><button type="button" class="install-banner-x" aria-label="Dismiss install banner" onclick="Install._dismiss()">✕</button>';
+        b.innerHTML = '<div class="install-banner-emoji" aria-hidden="true"><img src="assets/apple-touch-icon-180.png" alt="" width="40" height="40"></div><div class="install-banner-copy"><div class="install-banner-title">Install DeePonyCap</div><div class="install-banner-sub">Works offline. Your collection, always.</div></div><button type="button" class="install-banner-go" aria-label="Install app" onclick="Install._doInstall()">Install</button><button type="button" class="install-banner-x" aria-label="Dismiss install banner" onclick="Install._dismiss()">✕</button>';
         document.body.appendChild(b);
         Install._deferredPrompt = e;
       }, 10000);

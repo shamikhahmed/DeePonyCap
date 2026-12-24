@@ -145,14 +145,14 @@ const CollectorSuite = (() => {
     const name = esc(p.name);
     const colour = esc(p.colour || '—');
     const hair = esc(p.hairColour || '—');
-    const type = esc((window.TYPE_LABELS && TYPE_LABELS[p.type]) || p.type || '—');
-    const size = esc((window.SIZE_LABELS && SIZE_LABELS[p.size]) || p.size || '—');
+    const type = esc(TYPE_LABELS[p.type] || p.type || '—');
+    const size = esc(SIZE_LABELS[p.size] || p.size || '—');
     const year = esc(acquiredYear(p) || '—');
     const shelf = esc(p.shelf || '—');
     const brand = esc(p.brand || '—');
     const cutie = esc(p.cutieMark || '—');
     const release = esc(p.mcdYear || '—');
-    const rowAttrs = `class="log-row" role="button" tabindex="0" onclick="${open}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${open}}}"`;
+    const rowAttrs = `class="log-row" role="button" tabindex="0" onclick="${open}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${open}}"`;
     if (sectionId === 'other') {
       return `<tr ${rowAttrs}>
         <td>${num}</td><td class="log-name">${name}</td><td>${brand}</td><td>${colour}</td><td>${hair}</td><td>${type}</td><td>${size}</td><td>${year}</td><td>${cutie}</td><td>${shelf}</td></tr>`;
@@ -198,10 +198,22 @@ const CollectorSuite = (() => {
     }).join('');
   }
 
+  /* A column nobody has filled in yet is left out, so the ones that matter fit on a phone. */
+  function dropEmptyColumns(head, rows) {
+    const cells = (html, tag) => html.match(new RegExp(`<${tag}[\\s\\S]*?</${tag}>`, 'g')) || [];
+    const keep = cells(head, 'th').map((_, i) => rows.some(r => (cells(r, 'td')[i] || '').replace(/<[^>]+>/g, '').trim() !== '—'));
+    const pick = (html, tag) => {
+      let i = -1;
+      return html.replace(new RegExp(`<${tag}[\\s\\S]*?</${tag}>`, 'g'), m => { i += 1; return keep[i] ? m : ''; });
+    };
+    return { head: pick(head, 'th'), rows: rows.map(r => pick(r, 'td')) };
+  }
+
   function renderRegisterTable(section, list) {
     if (section === 'mcd') return renderMcdRegister(list);
     if (!list.length) return '';
-    return `<div class="log-table-wrap"><table class="log-table"><thead>${logHead(section, false)}</thead><tbody>${list.map(p => logRow(p, section)).join('')}</tbody></table></div>`;
+    const t = dropEmptyColumns(logHead(section, false), list.map(p => logRow(p, section)));
+    return `<div class="log-table-wrap"><table class="log-table"><thead>${t.head}</thead><tbody>${t.rows.join('')}</tbody></table></div>`;
   }
 
   function filteredLogList(section, state, filter) {
@@ -253,16 +265,16 @@ const CollectorSuite = (() => {
         const push = v => cells.push(E(v || '—'));
         if (sec === 'other') {
           push(p.catalogNumber); push(p.name); push(p.brand); push(p.colour); push(p.hairColour);
-          push((window.TYPE_LABELS && TYPE_LABELS[p.type]) || p.type); push((window.SIZE_LABELS && SIZE_LABELS[p.size]) || p.size);
+          push(TYPE_LABELS[p.type] || p.type); push(SIZE_LABELS[p.size] || p.size);
           push(acquiredYear(p)); push(p.cutieMark); push(p.shelf);
         } else if (sec === 'mcd') {
           push(p.catalogNumber); push(p.name);
           push(groupedMcd ? p.mcdYear : `${p.mcdCountry || '—'} · ${p.mcdYear || '—'}`);
-          push(p.colour); push(p.hairColour); push((window.SIZE_LABELS && SIZE_LABELS[p.size]) || p.size);
+          push(p.colour); push(p.hairColour); push(SIZE_LABELS[p.size] || p.size);
           push(acquiredYear(p)); push(p.cutieMark); push(p.shelf);
         } else {
           push(p.catalogNumber); push(p.name); push(p.colour); push(p.hairColour);
-          push((window.TYPE_LABELS && TYPE_LABELS[p.type]) || p.type); push((window.SIZE_LABELS && SIZE_LABELS[p.size]) || p.size);
+          push(TYPE_LABELS[p.type] || p.type); push(SIZE_LABELS[p.size] || p.size);
           push(acquiredYear(p)); push(p.cutieMark); push(p.shelf);
         }
         return `<tr>${cells.map(c => `<td>${c}</td>`).join('')}</tr>`;
@@ -386,7 +398,7 @@ ${body || '<p style="text-align:center;padding:20mm">No ponies in this log yet.<
       const slots = ponies.map(p => {
         const ph = ponyPhotoFn(p);
         const emoji = PONY_PLACEHOLDER;
-        const g = (window.GEN_COLORS && GEN_COLORS[p.generation]) || 'g5';
+        const g = GEN_COLORS[p.generation] || 'g5';
         const open = `Excellence.openPassport('${p.id}')`;
         return `<button type="button" class="map-slot" onclick="${open}" aria-label="${esc(p.name)} on ${name === '__unshelved__' ? 'unshelved' : name}">
           ${ph ? `<img src="${ph}" alt="">` : `<span class="map-emoji g${p.generation || 5}">${emoji}</span>`}

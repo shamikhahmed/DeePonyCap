@@ -28,7 +28,7 @@ test.describe('DeePonyCap smoke', () => {
     await page.locator('.log-chips .chip').filter({ hasText: /Dawn Line|Series|Promo/i }).first().click();
     await expect(page.locator('#tab-logs .log-table').first()).toBeVisible({ timeout: 8000 });
     await page.locator('#cap-nav-sidebar .cap-side-btn[data-tab="wishlist"], nav.nav .nav-btn[data-tab="wishlist"]').first().click();
-    await expect(page.getByText(/Must Have|on your list/i).first()).toBeVisible({ timeout: 8000 });
+    await expect(page.locator('#tab-wishlist').getByText(/Must Have|on your list/i).first()).toBeVisible({ timeout: 8000 });
   });
 
   test('settings shows privacy and parent lock', async ({ page }) => {

@@ -58,7 +58,7 @@ const AppUpdate = (() => {
     if (!registration) { Toast.show('Updates not supported in this browser'); return false; }
     try {
       await registration.update();
-      Toast.show('Updates install quietly in the background ✨');
+      Toast.show('Updates install quietly in the background');
       return !!(registration.waiting && registration.active);
     } catch {
       Toast.show('Could not check for updates');
@@ -87,7 +87,7 @@ const AppUpdate = (() => {
     return `<div class="card">
       <div class="section-title">App version</div>
       <p style="font-size:.85rem;margin-bottom:8px"><strong>Running v${ver}</strong></p>
-      <p style="font-size:.8rem;color:var(--text-soft);line-height:1.5">Collection data is saved in IndexedDB on this device — updating the app shell does not erase your ponies. New versions install quietly; reopen the app anytime to pick them up.</p>
+      <p style="font-size:.8rem;color:var(--text-soft);line-height:1.5">Your collection is saved on this device, and updates never erase it. New versions install quietly. Close and reopen the app to get them.</p>
       <button class="btn-p" style="width:100%;margin-top:10px" onclick="AppUpdate.checkForUpdate()">Check for updates</button>
       <div class="setting-row" style="margin-top:14px">
         <div><strong>Auto-update</strong><br><span style="font-size:.75rem;color:var(--text-soft)">When on, updates apply in the background without prompts</span></div>

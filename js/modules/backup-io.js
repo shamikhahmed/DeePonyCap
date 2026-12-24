@@ -7,7 +7,7 @@ const Backup = {
     a.download = `deepony-backup-${new Date().toISOString().slice(0,10)}.deepony`;
     a.click();
     URL.revokeObjectURL(a.href);
-    Toast.show('Backup downloaded 💾');
+    Toast.show('Backup downloaded');
   },
   import(file) {
     if (!file) return;
@@ -39,7 +39,7 @@ const Backup = {
           Confetti.burst();
           Haptic.success();
           Achievements.checkAll(true);
-          Toast.show('Collection restored! 🦄');
+          Toast.show('Collection restored!');
         } catch (err) {
           Toast.show(err?.message && err.message !== 'invalid' ? err.message : 'Could not read backup file');
         }

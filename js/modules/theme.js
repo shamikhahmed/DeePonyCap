@@ -16,7 +16,7 @@ const Theme = {
     Store.save();
     Theme.apply();
     Render.settings();
-    Toast.show('Theme updated ✨');
+    Toast.show('Theme updated');
   },
   /** Toggles collector mode on/off, saves state, and re-renders the app. */
   toggle() {

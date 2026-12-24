@@ -115,7 +115,7 @@ h1,h2,h3,.greet,.section-title,.pony-name,.shelf-hdr,.nav-label,.btn-p,.btn-g,.b
 .section-title{font-size:1rem;font-weight:800;margin:18px 0 10px}
 .search{width:100%;padding:14px 16px 14px 44px;border:2px solid rgba(249,168,212,.28);border-radius:var(--r-pill);background:var(--bg-card);box-shadow:var(--shadow-sm);font-size:1rem;margin-bottom:12px}
 .search-wrap{position:relative}
-.search-wrap::before{content:'🔍';position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:1rem}
+.search-wrap::before{content:'';position:absolute;left:16px;top:50%;width:18px;height:18px;transform:translateY(-50%);background:var(--text-soft);-webkit-mask:var(--ico-search) center/contain no-repeat;mask:var(--ico-search) center/contain no-repeat;--ico-search:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E")}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;padding:8px 14px;border-radius:var(--r-pill);background:var(--bg-card);border:2px solid var(--pink-lighter);font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap;color:var(--text,var(--pc-4a1942))}
@@ -413,7 +413,7 @@ html.reduce-motion .confetti-wrap{display:none}
 .view-toggle{display:flex;gap:6px;flex-shrink:0}
 .view-toggle .opt{padding:8px 12px;min-height:44px;font-size:.8125rem}
 .log-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px 14px;border-radius:16px;border:2px solid rgba(249,168,212,.28);background:var(--bg-card)}
-.log-table{width:100%;min-width:640px;border-collapse:collapse;font-size:.78rem}
+.log-table{width:100%;min-width:100%;border-collapse:collapse;font-size:.78rem}
 .log-table th,.log-table td{padding:10px 8px;text-align:left;border-bottom:1px solid rgba(249,168,212,.2);vertical-align:top}
 .log-table th{position:sticky;top:0;background:var(--bg-card);font-size: 0.6875rem;text-transform:uppercase;letter-spacing:.04em;color:var(--text-soft);z-index:1}
 .log-table tr.log-row{cursor:pointer}
@@ -634,3 +634,22 @@ html.dark-mode .btn-g{
 button.chip, .chip { min-height: 44px !important; display: inline-flex !important; align-items: center !important; box-sizing: border-box !important; }
 
 } /* @layer legacy */
+
+/* Line icons in badges, names and photo buttons. */
+.ach .ic{display:inline-flex}
+.ach .ic .ui-ico{width:22px;height:22px}
+.pony-name .ui-ico{width:14px;height:14px;vertical-align:-0.1em;color:var(--pink-dark,currentColor)}
+.photo-pick-btn .ui-ico{vertical-align:-0.2em;margin-inline-end:6px}
+.install-banner-emoji img{display:block;border-radius:10px}
+
+.map-slot,.map-slot-name{color:var(--text)}
+.log-table td,.log-table th{white-space:nowrap}
+.log-table td:first-child,.log-table th:first-child{padding-inline-start:16px}
+/* The sample-data note sits in the empty top row, beside the add and settings buttons. */
+@media (max-width:699px){
+  #demoBanner{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:16px;right:116px;margin:0;z-index:5}
+  #demoBanner .demo-banner-inner{align-items:center;gap:0;height:40px;padding:0 0 0 14px;border-radius:20px}
+  #demoBanner p{font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #demoBanner .demo-banner-close{width:44px;height:40px;border:0}
+}
+.stat-box .n{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Rounded',system-ui,sans-serif;letter-spacing:-.02em}

@@ -34,7 +34,7 @@ const Render = {
     return `<div class="${cls}" role="button" tabindex="0" onclick="${openFn}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${openFn}}">
       ${ph ? `<div class="pony-img"><img src="${ph}" alt="" loading="lazy"></div>` : `<div class="pony-img" style="background:linear-gradient(135deg,var(--${g}),var(--pink-lighter))">${emoji}</div>`}
       <div class="pony-body">
-        <div class="pony-name">${this.esc(p.name)} ${p.isFavourite?'❤️':''}${p.isMostPlayed?'🎮':''}${photoCount>1?` · ${photoCount}`:''}</div>
+        <div class="pony-name">${this.esc(p.name)} ${p.isFavourite?uiIcon('heart'):''}${p.isMostPlayed?uiIcon('gamepad'):''}${photoCount>1?` · ${photoCount}`:''}</div>
         <div class="badges">
           <span class="badge ${g}">${this.esc(ponyBadgeLabel(p))}</span>
           <span class="badge" style="background:var(--pink-light);color:var(--text)">${TYPE_LABELS[p.type]||p.type}</span>
@@ -149,7 +149,7 @@ const Render = {
               <div class="big-num" id="counterNum">0</div>
               <div class="big-label">ponies in your collection</div>
               <div class="progress-bar">${bars}</div>
-              <div class="rainbow-note">Rainbow spread across all generations</div>
+              <div class="rainbow-note">How your series share the stable</div>
             </div>
             ${goalsHtml ? `<div class="card"><div class="section-title">Collection goals</div>${goalsHtml}</div>` : ''}
             ${window.Excellence ? Excellence.suggestionsHtml() : ''}
@@ -160,8 +160,8 @@ const Render = {
               <button type="button" class="btn-g" onclick="Nav.go('stats')">${uiIcon('chart')} Stats</button>
             </div>
             <div class="type-grid">${types}</div>
-            ${recent.length ? `<div class="section-title">Recently Added 🆕</div><div class="row-scroll">${recent.map(p => this.ponyCard(p, true)).join('')}</div>` : ''}
-            ${faves.length ? `<div class="section-title">Most Loved</div><div class="row-scroll">${faves.map(p => this.ponyCard(p, true)).join('')}</div>` : ''}
+            ${recent.length ? `<div class="section-title">Recently added</div><div class="row-scroll">${recent.map(p => this.ponyCard(p, true)).join('')}</div>` : ''}
+            ${faves.length ? `<div class="section-title">Most loved</div><div class="row-scroll">${faves.map(p => this.ponyCard(p, true)).join('')}</div>` : ''}
             ${emptyHtml}
           </div>
           ${toolsRail}
@@ -253,7 +253,7 @@ const Render = {
       ${renderGroup('Want','want',groups.want)}
       ${renderGroup('Someday','someday',groups.someday)}
       ${emptyState}
-      <details style="margin-top:16px"><summary class="btn-p" style="cursor:pointer;display:block;text-align:center;padding:12px;border-radius:12px;list-style:none">➕ Add to Wishlist</summary>
+      <details style="margin-top:16px"><summary class="btn-p" style="cursor:pointer;display:block;text-align:center;padding:12px;border-radius:12px;list-style:none">Add to wishlist</summary>
       <div class="card" style="margin-top:8px">
         <div class="fg"><label class="fl">Pony name</label><input class="inp" id="wName" list="wishNames" placeholder="Dream pony name..." oninput="UI.updateWishSuggest(this.value)"></div>
         <datalist id="wishNames"></datalist>
@@ -307,7 +307,8 @@ const Render = {
     }));
     const maxG = gens.reduce((a,b)=>b.c>a.c?b:a,{g:0,c:0,label:''});
     const maxBubble = Math.max(...gens.map(x=>x.c),1);
-    const types = TYPE_KEYS.map(t=>({t,c:S.ponies.filter(p=>p.type===t).length}));
+    const typeOf = p => p.category==='mcdonalds' ? 'mcdonalds' : p.category==='other' ? 'other_brand' : p.type;
+    const types = Object.keys(TYPE_LABELS).map(t=>({t,c:S.ponies.filter(p=>typeOf(p)===t).length})).filter(x=>x.c);
     const conds = ['mint','good','played','loved'].map(c=>({c,n:S.ponies.filter(p=>p.condition===c).length}));
     const condTotal = conds.reduce((a,x)=>a+x.n,0)||1;
     const orig = S.ponies.filter(p=>p.isOriginal).length;
@@ -317,31 +318,20 @@ const Render = {
     document.getElementById('tab-stats').innerHTML = `
       <h1 class="greet">My Stats</h1>
       <div class="stat-grid">
-        <div class="stat-box"><div class="n">${n}</div><div class="l">Total Ponies</div></div>
+        <div class="stat-box"><div class="n">${n}</div><div class="l">Ponies</div></div>
         <div class="stat-box"><div class="n">${S.wishlist.length}</div><div class="l">Wishlist</div></div>
         <div class="stat-box"><div class="n">${S.ponies.filter(p=>p.isFavourite).length}</div><div class="l">Favourites</div></div>
         <div class="stat-box"><div class="n">${(S.accessories||[]).length}</div><div class="l">Accessories</div></div>
-        ${collValue ? `<div class="stat-box" style="grid-column:1/-1"><div class="n">${formatEstValue(collValue)}</div><div class="l">Est. collection value (USD)</div></div>` : ''}
-      </div>
-      <div class="card" style="margin-top:14px">
-        <div class="section-title">Series checklist</div>
-        ${gens.map(x=>{
-          const owned = new Set(S.ponies.filter(p=>ponySeries(p).toLowerCase()===String(x.label).toLowerCase()).map(p=>p.name.toLowerCase())).size;
-          const pct = x.c ? Math.min(100, Math.round((owned/Math.max(x.c,1))*100)) : 0;
-          return `<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:.85rem"><span>${x.emoji} ${this.esc(x.label)}</span><strong>${x.c} owned · ${owned} unique names</strong></div>
-            <div class="progress-bar" style="margin-top:6px"><span style="width:${pct}%;background:var(--${x.color})"></span></div></div>`;
-        }).join('')}
+        ${collValue ? `<div class="stat-box" style="grid-column:1/-1"><div class="n">${formatEstValue(collValue)}</div><div class="l">Your own estimates, in US dollars</div></div>` : ''}
       </div>
       <div class="card" style="margin-top:14px">
         <div class="section-title">By series</div>
-        <div class="bubble-chart">${gens.map(x=>{
-          const sz = 50 + (x.c/maxBubble)*70;
-          return `<div class="bubble ${x.color}" style="width:${sz}px;height:${sz}px;background:var(--${x.color});color:${DPBrand.h_1f2937};font-size:.7rem;padding:4px;text-align:center">${this.esc(x.label)}<br><strong>${x.c}</strong></div>`;
-        }).join('')}</div>
-        ${maxG.c?`<p class="rainbow-note">${this.esc(maxG.label)} is your largest series! ${maxG.emoji||''}</p>`:''}
+        ${gens.filter(x=>x.c).sort((a,b)=>b.c-a.c).map(x=>`<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;font-size:.9rem"><span>${this.esc(x.label)}</span><strong>${x.c}</strong></div>
+            <div class="progress-bar" style="margin-top:6px"><span style="width:${Math.round(x.c/maxBubble*100)}%;background:var(--${x.color})"></span></div></div>`).join('')}
+        ${maxG.c?`<p class="rainbow-note">${this.esc(maxG.label)} is your largest series.</p>`:''}
       </div>
       <div class="card">
-        <div class="section-title">By Type</div>
+        <div class="section-title">By type</div>
         ${types.map(x=>`<div style="display:flex;justify-content:space-between;padding:8px 0"><span>${TYPE_LABELS[x.t]}</span><strong>${x.c} (${n?Math.round(x.c/n*100):0}%)</strong></div>`).join('')}
       </div>
       <div class="card">
@@ -357,7 +347,7 @@ const Render = {
         <button type="button" class="btn-g" onclick="Excellence.renderStorybook()">${uiIcon('list')} Storybook Mode</button>
       </div>
       <div class="section-title">Achievements</div>
-      ${achs.map(a=>`<div class="ach${a.ok?' unlocked':''}"><span class="ic">${a.ic}</span><span>${a.t}</span></div>`).join('')}
+      ${achs.map(a=>`<div class="ach${a.ok?' unlocked':''}"><span class="ic">${uiIcon(a.ic)}</span><span>${a.t}</span></div>`).join('')}
       <button type="button" class="share-card-btn" onclick="Render.exportShareCard()">${uiIcon('plus')} Save Collection Card (PNG)</button>`;
   },
   exportShareCard() {
@@ -449,12 +439,12 @@ const Render = {
     const ver = window.APP_VERSION || '3.0.0';
     document.getElementById('tab-settings').innerHTML = `
       <button type="button" class="btn-g" style="margin-bottom:12px;min-height:44px" onclick="Nav.go('stable')">← Back</button>
-      <h1 class="greet">⚙️ Settings</h1>
-      <p class="sub">Backup, display & tools</p>
+      <h1 class="greet">Settings</h1>
+      <p class="sub">Backup, look and tools</p>
       ${window.AppUpdate ? AppUpdate.settingsHtml() : ''}
       <div class="card">
         <div class="section-title">Personalisation</div>
-        <p style="font-size:.85rem;color:var(--text-soft);margin-bottom:10px">Pick a colourful theme for your private collection log.</p>
+        <p style="font-size:.85rem;color:var(--text-soft);margin-bottom:10px">Pick a colour for your stable.</p>
         <div class="accent-swatches">${window.CollectorSuite ? CollectorSuite.accentPickerHtml(S.settings?.accentTheme || 'pink', 'Theme.setAccent') : ''}</div>
       </div>
       <div class="card storage-card storage-${stor.level}">
@@ -506,7 +496,7 @@ const Render = {
       </div>
       <div class="card">
         <div class="section-title">Collection tools</div>
-        <p style="font-size:.85rem;color:var(--text-soft);margin-bottom:10px">Bulk organize without leaving the app.</p>
+        <p style="font-size:.85rem;color:var(--text-soft);margin-bottom:10px">Change many ponies at once.</p>
         <button type="button" class="btn-g" style="width:100%;margin-bottom:8px" onclick="UI.bulkMoveShelf()">Move shelf → shelf</button>
         <button type="button" class="btn-g" style="width:100%;margin-bottom:8px" onclick="UI.bulkFavoriteShelf()">Favorite all on a shelf</button>
         <button type="button" class="btn-g" style="width:100%;margin-bottom:8px" onclick="UI.bulkArchiveShelf()">Mark shelf as extras (not originals)</button>
@@ -515,7 +505,7 @@ const Render = {
       </div>
       <div class="card">
         <div class="section-title">Backup & Restore</div>
-        <p style="font-size:.85rem;color:var(--text-soft);margin-bottom:12px">Export your full collection to move to a new device. Import merges into this app.</p>
+        <p style="font-size:.85rem;color:var(--text-soft);margin-bottom:12px">Save a copy of your whole collection, or bring one in from another device.</p>
         <button type="button" class="btn-p" onclick="ParentGate.run('Export backup',Backup.export)">Export Backup</button>
         <button type="button" class="btn-g" style="width:100%;margin-top:10px" onclick="ParentGate.run('Import backup',()=>document.getElementById('importIn').click())">Import Backup</button>
         <input type="file" id="importIn" accept=".deepony,.json,application/json" style="display:none" onchange="if(this.files[0])Backup.import(this.files[0]);this.value=''">

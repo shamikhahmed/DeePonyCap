@@ -21,6 +21,6 @@ const OB = {
     Render.all();
     Install.maybeShow();
     if (!skipAdd) UI.openAdd();
-    else Toast.show('Welcome to your stable! 🦄');
+    else Toast.show('Welcome to your stable!');
   }
 };
