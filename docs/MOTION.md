@@ -17,7 +17,7 @@ Source of truth for shared craft. Brands keep their own color tokens; **timing a
 
 1. **App shells** (`body[data-cap-app="1"]`): instant reveals — no tilt, magnetic, parallax, or pin-scrub.
 2. **Never** delay first input on vault / money / workout logging paths.
-3. **Never** paste TheSolution360 harbor palette into Cap / MTX / Project 85.
+3. **Never** paste another product's palette into a Cap.
 4. Signature scrub stories = **marketing privilege** only (hub, MTX, P85 home).
 5. AuraCap: no GSAP (existing lock) — CSS / View Transitions only.
 6. Splash must be skippable (any key/click/wheel/swipe) and session-once.
