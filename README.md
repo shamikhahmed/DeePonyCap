@@ -5,7 +5,7 @@
 
 ![A pink toy pony with a gold horn](assets/pitch/object.webp)
 
-**Version:** 4.1.2 · [Open DeePonyCap](https://shamikhahmed.github.io/DeePonyCap/) · [Presentation](https://shamikhahmed.github.io/DeePonyCap/pitch.html) · [Example days](https://shamikhahmed.github.io/apps/deeponycap/)
+**Version:** 4.1.3 · [Open DeePonyCap](https://shamikhahmed.github.io/DeePonyCap/) · [Presentation](https://shamikhahmed.github.io/DeePonyCap/pitch.html) · [Example days](https://shamikhahmed.github.io/apps/deeponycap/)
 
 <p><img src="assets/pitch/1.webp" alt="The whole stable in your pocket." width="200"> <img src="assets/pitch/2.webp" alt="Know which shelf." width="200"> <img src="assets/pitch/3.webp" alt="Know which shelf." width="200"> <img src="assets/pitch/4.webp" alt="See what you have built." width="200"></p>
 
