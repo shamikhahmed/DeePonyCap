@@ -156,12 +156,12 @@ const Excellence = (() => {
     if (!items.length) return '';
     const E = Render.esc;
     return `<div class="card">
-      <div class="section-title">Smart suggestions ✨</div>
+      <div class="section-title">Smart suggestions</div>
       ${items.map(s => {
         if (s.type === 'goal') {
           return `<div class="suggest-row"><span>${s.emoji} Missing from ${E(s.title)}:</span> <strong>${s.items.map(E).join(', ')}</strong></div>`;
         }
-        return `<div class="suggest-row"><span>💫 Wishlist:</span> <strong>${E(s.title)}</strong> <span style="opacity:.7">${E(s.sub)}</span></div>`;
+        return `<div class="suggest-row"><span>Wishlist:</span> <strong>${E(s.title)}</strong> <span style="opacity:.7">${E(s.sub)}</span></div>`;
       }).join('')}
     </div>`;
   }
@@ -178,11 +178,11 @@ const Excellence = (() => {
           <div style="font-size:.8rem;color:var(--text-soft)">${d}${p.shelf ? ' · ' + E(p.shelf) : ''}</div>
         </div>
       </div>`;
-    }).join('') : '<div class="empty"><span>📅</span><p>Add acquisition dates to build your collection journey.</p></div>';
+    }).join('') : '<div class="empty"><p>Add acquisition dates to build your collection journey.</p></div>';
 
     document.getElementById('tab-stats').innerHTML = `
       <button type="button" class="btn-g" style="margin-bottom:12px" onclick="Render.stats()">← Back to Stats</button>
-      <h1 class="greet">📅 Collection Timeline</h1>
+      <h1 class="greet">Collection Timeline</h1>
       <p class="sub">When your ponies joined the stable</p>
       <div class="card">${rows}</div>`;
   }
@@ -192,7 +192,7 @@ const Excellence = (() => {
     const E = Render.esc;
     const pages = ponies.length ? ponies.map(p => {
       const ph = ponyPhoto(p);
-      const emoji = GEN_EMOJI[p.generation] || '🦄';
+      const emoji = PONY_PLACEHOLDER;
       const img = ph
         ? `<img src="${ph}" alt="${E(p.name)}" class="storybook-photo" loading="lazy">`
         : `<div class="storybook-photo storybook-emoji g${p.generation}" aria-hidden="true">${emoji}</div>`;
@@ -202,13 +202,13 @@ const Excellence = (() => {
         <p>G${p.generation} ${TYPE_LABELS[p.type] || ''} · ${E(p.colour || '—')}</p>
         ${p.notes ? `<p class="storybook-note">"${E(p.notes)}"</p>` : ''}
       </div>`;
-    }).join('') : '<div class="empty"><span>📖</span><p>Your storybook is empty — add ponies to fill the album!</p></div>';
+    }).join('') : '<div class="empty"><p>Your storybook is empty — add ponies to fill the album!</p></div>';
 
     document.getElementById('tab-stats').innerHTML = `
       <button type="button" class="btn-g" style="margin-bottom:12px" onclick="Render.stats()">← Back to Stats</button>
-      <h1 class="greet">📖 Collection Storybook</h1>
+      <h1 class="greet">Collection Storybook</h1>
       <p class="sub">${S.collector?.name || 'My'}'s magical album · ${ponies.length} pages</p>
-      <button type="button" class="btn-p" style="width:100%;margin-bottom:14px" onclick="Excellence.exportStorybookPrint()">🖨️ Print / Save as PDF</button>
+      <button type="button" class="btn-p" style="width:100%;margin-bottom:14px" onclick="Excellence.exportStorybookPrint()">Print / Save as PDF</button>
       <div class="storybook-scroll">${pages}</div>`;
   }
 
@@ -218,7 +218,7 @@ const Excellence = (() => {
     const E = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const pages = ponies.map(p => {
       const ph = ponyPhoto(p);
-      const emoji = GEN_EMOJI[p.generation] || '🦄';
+      const emoji = PONY_PLACEHOLDER;
       const img = ph
         ? `<img src="${ph}" alt="" class="print-photo">`
         : `<div class="print-emoji g${p.generation}">${emoji}</div>`;
@@ -246,9 +246,9 @@ body{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:${DPBrand.h_1
 .print-footer{position:fixed;bottom:8mm;left:0;right:0;text-align:center;font-size:8pt;color:${DPBrand.h_9ca3af}}
 @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<div class="print-cover"><h1>📖 ${E(name)}'s Storybook</h1><p>${ponies.length} magical ponies · DeePonyCap · ${formatLocaleDate(new Date().toISOString())}</p></div>
+<div class="print-cover"><h1>${E(name)}'s Storybook</h1><p>${ponies.length} magical ponies · DeePonyCap · ${formatLocaleDate(new Date().toISOString())}</p></div>
 ${pages || '<p style="text-align:center;padding:40mm">No ponies in collection yet.</p>'}
-<div class="print-footer">Made with DeePonyCap ✨ · ${formatLocaleDate(new Date().toISOString())}</div>
+<div class="print-footer">Made with DeePonyCap · ${formatLocaleDate(new Date().toISOString())}</div>
 </body></html>`;
     const win = window.open('', '_blank', 'noopener');
     if (!win) { Toast.show('Allow pop-ups to print storybook'); return; }
@@ -264,13 +264,13 @@ ${pages || '<p style="text-align:center;padding:40mm">No ponies in collection ye
     detailId = id;
     const E = Render.esc;
     const ph = ponyPhoto(p);
-    const emoji = GEN_EMOJI[p.generation] || '🦄';
+    const emoji = PONY_PLACEHOLDER;
     const linkedAcc = (S.accessories || []).filter(a => (a.ponyIds || []).includes(id));
     const milestones = [];
     if (p.isFavourite) milestones.push('❤️ Favourite');
-    if (p.isMostPlayed) milestones.push('🎮 Most played');
-    if (p.isOriginal) milestones.push('✨ Original');
-    if (p.condition === 'mint') milestones.push('🌟 Mint');
+    if (p.isMostPlayed) milestones.push('Most played');
+    if (p.isOriginal) milestones.push('Original');
+    if (p.condition === 'mint') milestones.push('Mint');
     const hero = ph
       ? `<img src="${ph}" alt="" class="passport-hero" loading="lazy">`
       : `<div class="passport-hero passport-emoji g${p.generation}">${emoji}</div>`;
@@ -278,7 +278,7 @@ ${pages || '<p style="text-align:center;padding:40mm">No ponies in collection ye
     const cat = window.CollectorSuite ? CollectorSuite.ponyCategory(p) : 'mlp';
     const badge = window.CollectorSuite ? CollectorSuite.ponyBadge(p) : `G${p.generation}`;
     const year = window.CollectorSuite ? CollectorSuite.acquiredYear(p) : (p.acquiredDate || '').slice(0, 4);
-    const loc = p.shelf ? `🗄️ ${p.shelf}` : '📦 Unshelved';
+    const loc = p.shelf ? `${p.shelf}` : 'Unshelved';
     const rows = [
       ['Location', loc],
       ['Category', CATEGORY_LABELS[cat] || cat],
@@ -301,13 +301,13 @@ ${pages || '<p style="text-align:center;padding:40mm">No ponies in collection ye
       <div class="passport-location card" style="margin-bottom:12px;padding:12px 14px">
         <div style="font-size:.75rem;font-weight:800;color:var(--text-soft);text-transform:uppercase;letter-spacing:.04em">Whereabouts</div>
         <div style="font-size:1.1rem;font-weight:800;margin-top:4px">${E(loc)}</div>
-        <button type="button" class="btn-g" style="width:100%;margin-top:10px" onclick="UI.closeSheet();Nav.go('map')">🗺️ View on Pony Map</button>
+        <button type="button" class="btn-g" style="width:100%;margin-top:10px" onclick="UI.closeSheet();Nav.go('map')">View on Pony Map</button>
       </div>
       <div class="passport-badges">${milestones.map(m => `<span class="badge">${m}</span>`).join('') || '<span style="color:var(--text-soft);font-size:.85rem">No milestones yet</span>'}
       </div>
       ${rows.map(([k, v]) =>
         `<div class="detail-row"><span>${k}</span><span>${E(String(v))}</span></div>`).join('')}
-      ${linkedAcc.length ? `<div class="section-title" style="margin-top:12px">Accessories</div>${linkedAcc.map(a => `<div class="detail-row"><span>${E(a.name)}</span><span>🎀</span></div>`).join('')}` : ''}
+      ${linkedAcc.length ? `<div class="section-title" style="margin-top:12px">Accessories</div>${linkedAcc.map(a => `<div class="detail-row"><span>${E(a.name)}</span><span></span></div>`).join('')}` : ''}
       ${p.notes ? `<div class="passport-notes"><strong>Notes</strong><p>${E(p.notes)}</p></div>` : ''}
       <div class="detail-actions">
         <button class="btn-p" onclick="UI.openEdit('${id}')">Edit</button>
@@ -327,7 +327,7 @@ ${pages || '<p style="text-align:center;padding:40mm">No ponies in collection ye
     grad.addColorStop(0, DPBrand.h_fff5f8); grad.addColorStop(1, DPBrand.h_e9d5ff);
     ctx.fillStyle = grad; ctx.fillRect(0, 0, 500, 320);
     ctx.fillStyle = DPBrand.h_ec4899; ctx.font = 'bold 22px Nunito, sans-serif';
-    ctx.fillText('🦄 Pony Passport', 24, 40);
+    ctx.fillText('Pony Passport', 24, 40);
     ctx.fillStyle = DPBrand.h_1f2937; ctx.font = 'bold 20px Nunito, sans-serif';
     ctx.fillText(p.name, 24, 78);
     ctx.font = '14px Nunito, sans-serif'; ctx.fillStyle = DPBrand.h_6b7280;
@@ -340,7 +340,7 @@ ${pages || '<p style="text-align:center;padding:40mm">No ponies in collection ye
       a.download = `passport-${p.name.replace(/\s+/g, '-')}.png`;
       a.click();
       URL.revokeObjectURL(a.href);
-      Toast.show('Passport card saved ✨');
+      Toast.show('Passport card saved');
     });
   }
 

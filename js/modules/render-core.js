@@ -27,14 +27,14 @@ const Render = {
     const series = ponySeries(p);
     const g = seriesColorClass(series);
     const ph = ponyPhoto(p);
-    const emoji = seriesEmoji(series) || '🦄';
+    const emoji = PONY_PLACEHOLDER;
     const cls = mini ? 'mini-card' : 'pony-card pop-in';
     const photoCount = (p.photos?.length || (p.photo ? 1 : 0));
     const openFn = `Excellence.openPassport('${p.id}')`;
     return `<div class="${cls}" role="button" tabindex="0" onclick="${openFn}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${openFn}}">
       ${ph ? `<div class="pony-img"><img src="${ph}" alt="" loading="lazy"></div>` : `<div class="pony-img" style="background:linear-gradient(135deg,var(--${g}),var(--pink-lighter))">${emoji}</div>`}
       <div class="pony-body">
-        <div class="pony-name">${this.esc(p.name)} ${p.isFavourite?'❤️':''}${p.isMostPlayed?'🎮':''}${photoCount>1?` 📷${photoCount}`:''}</div>
+        <div class="pony-name">${this.esc(p.name)} ${p.isFavourite?'❤️':''}${p.isMostPlayed?'🎮':''}${photoCount>1?` · ${photoCount}`:''}</div>
         <div class="badges">
           <span class="badge ${g}">${this.esc(ponyBadgeLabel(p))}</span>
           <span class="badge" style="background:var(--pink-light);color:var(--text)">${TYPE_LABELS[p.type]||p.type}</span>
@@ -47,7 +47,7 @@ const Render = {
     const series = ponySeries(p);
     const g = seriesColorClass(series);
     const ph = ponyPhoto(p);
-    const emoji = seriesEmoji(series) || '🦄';
+    const emoji = PONY_PLACEHOLDER;
     const id = p.id;
     return `<div class="mini-card shelf-pony" draggable="true" data-pony-id="${id}"
       ondragstart="UI.shelfDragStart(event,'${id}')" ondragend="UI.shelfDragEnd(event)"
@@ -76,7 +76,7 @@ const Render = {
     const otherN = S.ponies.filter(p => (p.category || 'mlp') === 'other').length;
     const mcdN = S.ponies.filter(p => (p.category || '') === 'mcdonalds' || p.mcdCountry).length;
     const extraPills = `${otherN ? `<button type="button" class="pill" style="background:var(--coral);color:${DPBrand.h_fff}" onclick="Nav.goLog('other')">Other ${otherN}</button>` : ''}${mcdN ? `<button type="button" class="pill" style="background:${DPBrand.h_f59e0b};color:${DPBrand.h_1f2937}" onclick="Nav.goLog('mcd')">Promo ${mcdN}</button>` : ''}`;
-    const types = TYPE_KEYS.map(t => `<div class="type-card"><span>${TYPE_LABELS[t].split(' ')[0]}</span>${t.replace('_',' ')}<br><strong>${S.ponies.filter(p=>p.type===t).length}</strong></div>`).join('');
+    const types = TYPE_KEYS.map(t => `<div class="type-card"><span>${TYPE_LABELS[t]}</span><strong>${S.ponies.filter(p=>p.type===t).length}</strong></div>`).join('');
     const recent = [...S.ponies].sort((a,b)=>b.createdAt-a.createdAt).slice(0,5);
     const faves = S.ponies.filter(p=>p.isFavourite).slice(0,8);
     const collValue = S.ponies.reduce((s,p) => s + (ponyValue(p) || 0), 0);
@@ -87,12 +87,12 @@ const Render = {
       return d.getMonth() === today.getMonth() && d.getDate() === today.getDate() && d.getFullYear() < today.getFullYear();
     });
     const annivHtml = anniv.length
-      ? `<div class="card season-sparkle" style="margin-top:14px;border-color:var(--pink)"><div class="section-title">🎂 Collection anniversaries today</div>${anniv.map(p=>`<div style="padding:6px 0">${this.esc(p.name)} · ${this.esc(ponySeries(p))} · ${new Date(p.acquiredDate).getFullYear()}</div>`).join('')}</div>`
+      ? `<div class="card season-sparkle" style="margin-top:14px;border-color:var(--pink)"><div class="section-title">Collection anniversaries today</div>${anniv.map(p=>`<div style="padding:6px 0">${this.esc(p.name)} · ${this.esc(ponySeries(p))} · ${new Date(p.acquiredDate).getFullYear()}</div>`).join('')}</div>`
       : '';
     const storPct = StorageHealth.pct();
     const backupNudge = storPct >= 75
       ? `<div class="card backup-nudge storage-${StorageHealth.label().level}">
-        <div class="section-title">💾 Backup reminder</div>
+        <div class="section-title">Backup reminder</div>
         <p style="font-size:.85rem;color:var(--text-soft)">Storage is ${storPct}% full — export a backup before adding more photos.</p>
         <button type="button" class="btn-g" style="width:100%;margin-top:8px" onclick="ParentGate.run('Export backup',Backup.export)">Export Backup Now</button>
       </div>` : '';
@@ -134,7 +134,7 @@ const Render = {
       </div>
       ${backupNudge}
     </aside>`;
-    const emptyHtml = !n ? `<div class="stable-empty"><div class="stable-empty__icon" aria-hidden="true">🦄</div><div class="stable-empty__title">Your Stable is Empty</div><div class="stable-empty__sub">Start building your collection — add your first pony or try a demo to see how it works.</div><div class="stable-empty__actions"><button type="button" class="btn-g" onclick="UI.openAdd()">${uiIcon('plus')} Add Pony</button><button type="button" class="btn-d" onclick="DemoSeed.load()">${uiIcon('spark')} Try Demo</button></div></div>` : '';
+    const emptyHtml = !n ? `<div class="stable-empty"><span class="pony-ph pony-ph--lg" aria-hidden="true"></span><div class="stable-empty__title">Your Stable is Empty</div><div class="stable-empty__sub">Start building your collection — add your first pony or try a demo to see how it works.</div><div class="stable-empty__actions"><button type="button" class="btn-g" onclick="UI.openAdd()">${uiIcon('plus')} Add Pony</button><button type="button" class="btn-d" onclick="DemoSeed.load()">${uiIcon('spark')} Try Demo</button></div></div>` : '';
     document.getElementById('tab-stable').innerHTML = `
       <div class="stable-case">
         <div class="stable-case__lid" aria-hidden="true"></div>
@@ -142,7 +142,7 @@ const Render = {
           ${shelfRail}
           <div class="stable-main">
             <div class="stable-case__clip" aria-hidden="true"></div>
-            <h1 class="greet"><span aria-hidden="true">✨ </span>${this.esc(name)}'s Stable</h1>
+            <h1 class="greet"><span aria-hidden="true"></span>${this.esc(name)}'s Stable</h1>
             <p class="sub">${n ? `${n} in your collection` : 'Your stable awaits its first pony!'}${collValue ? ` · ${formatEstValue(collValue)}` : ''}</p>
             <div class="stable-mobile-nudge">${backupNudge}${annivHtml}</div>
             <div class="card stable-counter">
@@ -161,7 +161,7 @@ const Render = {
             </div>
             <div class="type-grid">${types}</div>
             ${recent.length ? `<div class="section-title">Recently Added 🆕</div><div class="row-scroll">${recent.map(p => this.ponyCard(p, true)).join('')}</div>` : ''}
-            ${faves.length ? `<div class="section-title">Most Loved 💕</div><div class="row-scroll">${faves.map(p => this.ponyCard(p, true)).join('')}</div>` : ''}
+            ${faves.length ? `<div class="section-title">Most Loved</div><div class="row-scroll">${faves.map(p => this.ponyCard(p, true)).join('')}</div>` : ''}
             ${emptyHtml}
           </div>
           ${toolsRail}
@@ -213,7 +213,7 @@ const Render = {
     const el = document.getElementById('tab-logs');
     if (el && !S.ponies) { el.innerHTML = '<div class="pony-skel" style="height:120px;margin-bottom:12px"></div>'.repeat(3); return; }
     if (!window.CollectorSuite) {
-      if (el) el.innerHTML = '<div class="empty"><span>📋</span><p>Loading logs…</p></div>';
+      if (el) el.innerHTML = '<div class="empty"><p>Loading logs…</p></div>';
       return;
     }
     const merged = { ...filter, ...logFilter };
@@ -232,14 +232,14 @@ const Render = {
   wishlist() {
     const groups = {must:[],want:[],someday:[]};
     S.wishlist.forEach(w => (groups[w.priority]||groups.someday).push(w));
-    const emptyState = S.wishlist.length === 0 ? `<div class="wish-empty-state"><div class="wish-empty-icon">🦄</div><div class="wish-empty-text">✨ Your dream stable awaits ✨</div><div class="wish-empty-sub">Add ponies you'd love to have!</div></div>` : '';
+    const emptyState = S.wishlist.length === 0 ? `<div class="wish-empty-state"><span class="pony-ph pony-ph--lg" aria-hidden="true"></span><div class="wish-empty-text">Your dream stable awaits</div><div class="wish-empty-sub">Add ponies you'd love to have!</div></div>` : '';
     const renderGroup = (title, key, items) => items.length ? `<div class="section-title">${title}</div>`+
       items.map(w=>{
         const ph = w.photo || (w.photos && w.photos[0]) || '';
         const target = w.targetPrice != null ? `$${Number(w.targetPrice).toLocaleString()}` : '';
         return `<div class="wish-item ${key}">
         ${ph ? `<div class="pony-img" style="height:120px;margin-bottom:10px;border-radius:16px;overflow:hidden"><img src="${ph}" alt="" style="width:100%;height:100%;object-fit:cover"></div>` : ''}
-        <div style="font-weight:800;margin-bottom:4px">${this.esc(w.name)} <span class="badge ${seriesColorClass(ponySeries(w))}">${this.esc(ponySeries(w))}</span>${target ? ` <span class="badge" style="background:var(--mint);color:${DPBrand.h_1f2937}">🎯 ${target}</span>` : ''}</div>
+        <div style="font-weight:800;margin-bottom:4px">${this.esc(w.name)} <span class="badge ${seriesColorClass(ponySeries(w))}">${this.esc(ponySeries(w))}</span>${target ? ` <span class="badge" style="background:var(--mint);color:${DPBrand.h_1f2937}">${target}</span>` : ''}</div>
         <div style="font-size:.8rem;color:var(--text-soft);margin-bottom:8px">${TYPE_LABELS[w.type]||w.type} ${w.notes? '· '+this.esc(w.notes):''}</div>
         <div style="display:flex;gap:8px">
           <button type="button" class="btn-g" onclick="UI.gotWish('${w.id}')">${uiIcon('check')} Got it</button>
@@ -247,11 +247,11 @@ const Render = {
         </div></div>`;
       }).join('') : '';
     document.getElementById('tab-wishlist').innerHTML = `
-      <h1 class="greet">💫 My Wishlist</h1>
-      <p class="sub">Ponies you dream of having · ${S.wishlist.length} on your list ✨</p>
-      ${renderGroup('🔴 Must Have','must',groups.must)}
-      ${renderGroup('🟡 Want','want',groups.want)}
-      ${renderGroup('🟢 Someday','someday',groups.someday)}
+      <h1 class="greet">My Wishlist</h1>
+      <p class="sub">Ponies you dream of having · ${S.wishlist.length} on your list</p>
+      ${renderGroup('Must Have','must',groups.must)}
+      ${renderGroup('Want','want',groups.want)}
+      ${renderGroup('Someday','someday',groups.someday)}
       ${emptyState}
       <details style="margin-top:16px"><summary class="btn-p" style="cursor:pointer;display:block;text-align:center;padding:12px;border-radius:12px;list-style:none">➕ Add to Wishlist</summary>
       <div class="card" style="margin-top:8px">
@@ -260,7 +260,7 @@ const Render = {
         <div id="wishDbHint" style="font-size:.75rem;color:var(--text-soft);margin:-6px 0 8px"></div>
         <div class="fg"><label class="fl">Series</label><select class="sel" id="wSeries" onchange="UI.updateWishSuggest(document.getElementById('wName').value)">${(S.seriesList||['Dawn Line']).map(s=>`<option value="${this.esc(s)}">${this.esc(s)}</option>`).join('')}</select></div>
         <div class="fg"><label class="fl">Type</label><select class="sel" id="wType">${TYPE_KEYS.map(t=>`<option value="${t}">${TYPE_LABELS[t]}</option>`).join('')}</select></div>
-        <div class="fg"><label class="fl">Priority</label><select class="sel" id="wPri"><option value="must">🔴 Must Have</option><option value="want">🟡 Want</option><option value="someday">🟢 Someday</option></select></div>
+        <div class="fg"><label class="fl">Priority</label><select class="sel" id="wPri"><option value="must">Must Have</option><option value="want">Want</option><option value="someday">Someday</option></select></div>
         <div class="fg-row">
           <div class="fg"><label class="fl">Target price ($)</label><input class="inp" type="number" step="0.01" id="wTarget" placeholder="optional"></div>
         </div>
@@ -279,10 +279,10 @@ const Render = {
     });
     const keys = Object.keys(shelves).filter(k=>k!=='__unshelved__').sort();
     let html = `<button type="button" class="btn-g" style="margin-bottom:12px" onclick="Render.ponyMap()">← Back to Pony Map</button>
-      <h1 class="greet">🗂️ Organize Shelves</h1><p class="sub">Tap ↕ or drag ponies between shelves</p>`;
+      <h1 class="greet">Organize Shelves</h1><p class="sub">Tap ↕ or drag ponies between shelves</p>`;
     keys.forEach(s => {
       const js = String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
-      html += `<div class="shelf-sec shelf-drop" data-shelf="${this.esc(s)}" ondragover="UI.shelfDragOver(event)" ondragleave="UI.shelfDragLeave(event)" ondrop="UI.shelfDrop(event,'${js}')"><div class="shelf-hdr"><span role="button" tabindex="0" aria-label="Filter by shelf ${this.esc(s)}" onclick="UI.filterShelf('${js}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();UI.filterShelf('${js}')}">🗄️ ${this.esc(s)} — ${shelves[s].length} ponies</span>
+      html += `<div class="shelf-sec shelf-drop" data-shelf="${this.esc(s)}" ondragover="UI.shelfDragOver(event)" ondragleave="UI.shelfDragLeave(event)" ondrop="UI.shelfDrop(event,'${js}')"><div class="shelf-hdr"><span role="button" tabindex="0" aria-label="Filter by shelf ${this.esc(s)}" onclick="UI.filterShelf('${js}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();UI.filterShelf('${js}')}">${this.esc(s)} — ${shelves[s].length} ponies</span>
         <span class="shelf-actions">
           <button type="button" class="btn-g shelf-btn" onclick="UI.shareShelf('${js}')">Share</button>
           <button type="button" class="btn-g shelf-btn" onclick="UI.renameShelf('${js}')">Rename</button>
@@ -290,11 +290,11 @@ const Render = {
         <div class="row-scroll">${shelves[s].map(p=>this.shelfPonyCard(p)).join('')}</div></div>`;
     });
     if (shelves.__unshelved__) {
-      html += `<div class="shelf-sec shelf-drop" data-shelf="" ondragover="UI.shelfDragOver(event)" ondragleave="UI.shelfDragLeave(event)" ondrop="UI.shelfDrop(event,'')"><div class="shelf-hdr">📦 Unshelved — ${shelves.__unshelved__.length}</div>
+      html += `<div class="shelf-sec shelf-drop" data-shelf="" ondragover="UI.shelfDragOver(event)" ondragleave="UI.shelfDragLeave(event)" ondrop="UI.shelfDrop(event,'')"><div class="shelf-hdr">Unshelved — ${shelves.__unshelved__.length}</div>
         <div class="row-scroll">${shelves.__unshelved__.map(p=>this.shelfPonyCard(p)).join('')}</div></div>`;
     }
     if (!S.ponies.length) {
-      html += `<div style="text-align:center;padding:48px 24px"><div style="font-size:48px;margin-bottom:12px">🗂️</div><div style="font-size:17px;font-weight:700;margin-bottom:8px">No Shelves Yet</div><div style="font-size:14px;color:var(--text-soft);max-width:260px;margin:0 auto">Set a shelf name when you add or edit a pony to organize your collection.</div></div>`;
+      html += `<div style="text-align:center;padding:48px 24px"><span class="pony-ph pony-ph--lg" aria-hidden="true"></span><div style="font-size:17px;font-weight:700;margin-bottom:8px">No Shelves Yet</div><div style="font-size:14px;color:var(--text-soft);max-width:260px;margin:0 auto">Set a shelf name when you add or edit a pony to organize your collection.</div></div>`;
     }
     document.getElementById('tab-map').innerHTML = html;
   },
@@ -315,7 +315,7 @@ const Render = {
     const collValue = S.ponies.reduce((s,p) => s + (ponyValue(p) || 0), 0);
     const achs = Achievements.defs.map(a => ({ ...a, ok: a.test() }));
     document.getElementById('tab-stats').innerHTML = `
-      <h1 class="greet">🌈 My Stats</h1>
+      <h1 class="greet">My Stats</h1>
       <div class="stat-grid">
         <div class="stat-box"><div class="n">${n}</div><div class="l">Total Ponies</div></div>
         <div class="stat-box"><div class="n">${S.wishlist.length}</div><div class="l">Wishlist</div></div>
@@ -345,7 +345,7 @@ const Render = {
         ${types.map(x=>`<div style="display:flex;justify-content:space-between;padding:8px 0"><span>${TYPE_LABELS[x.t]}</span><strong>${x.c} (${n?Math.round(x.c/n*100):0}%)</strong></div>`).join('')}
       </div>
       <div class="card">
-        <div class="section-title">Collection Health 💕</div>
+        <div class="section-title">Collection Health</div>
         <div class="progress-bar">${conds.map(x=>`<span style="width:${x.n/condTotal*100}%;background:${x.c==='mint'?'var(--mint)':x.c==='good'?'var(--blue)':x.c==='played'?'var(--yellow)':'var(--pink)'}"></span>`).join('')}</div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:.8rem">${conds.map(x=>`${COND_LABELS[x.c]} ${x.n}`).join(' · ')}</div>
         <p style="margin-top:12px;font-size:.85rem">Originals: ${orig} (${n?Math.round(orig/n*100):0}%) · Extras: ${n-orig}</p>
@@ -372,7 +372,7 @@ const Render = {
     grad.addColorStop(0, DPBrand.h_fff5f8); grad.addColorStop(1, DPBrand.h_e9d5ff);
     ctx.fillStyle = grad; ctx.fillRect(0, 0, 600, 340);
     ctx.fillStyle = DPBrand.h_ec4899; ctx.font = 'bold 28px Nunito, sans-serif';
-    ctx.fillText('🦄 DeePonyCap', 32, 52);
+    ctx.fillText('DeePonyCap', 32, 52);
     ctx.fillStyle = DPBrand.h_1f2937; ctx.font = 'bold 22px Nunito, sans-serif';
     ctx.fillText(name, 32, 88);
     ctx.font = '16px Nunito, sans-serif'; ctx.fillStyle = DPBrand.h_6b7280;
@@ -396,7 +396,7 @@ const Render = {
       a.download = `deeponycap-stats-${Date.now()}.png`;
       a.click();
       URL.revokeObjectURL(a.href);
-      Toast.show('Collection card saved ✨');
+      Toast.show('Collection card saved');
     }, 'image/png');
   },
   accessoryGallery() {
@@ -413,13 +413,13 @@ const Render = {
       const linked = (a.ponyIds || []).map(id => S.ponies.find(p => p.id === id)).filter(Boolean);
       const ph = a.photo || (a.photos && a.photos[0]) || '';
       return `<div class="card" style="margin-bottom:12px;cursor:pointer" role="button" tabindex="0" aria-label="${this.esc(a.name)} — ${this.esc(a.category||'accessory')}" onclick="UI.openAccessory('${a.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();UI.openAccessory('${a.id}')}">
-        ${ph ? `<div style="height:140px;border-radius:16px;overflow:hidden;margin-bottom:10px"><img src="${ph}" alt="${this.esc(a.name)}" style="width:100%;height:100%;object-fit:cover"></div>` : `<div style="height:100px;border-radius:16px;background:linear-gradient(135deg,var(--pink-lighter),var(--purple-light));display:flex;align-items:center;justify-content:center;font-size:2rem;margin-bottom:10px" aria-hidden="true">🎀</div>`}
+        ${ph ? `<div style="height:140px;border-radius:16px;overflow:hidden;margin-bottom:10px"><img src="${ph}" alt="${this.esc(a.name)}" style="width:100%;height:100%;object-fit:cover"></div>` : `<div style="height:100px;border-radius:16px;background:linear-gradient(135deg,var(--pink-lighter),var(--purple-light));display:flex;align-items:center;justify-content:center;font-size:2rem;margin-bottom:10px" aria-hidden="true"></div>`}
         <div style="font-weight:800;font-size:1rem">${this.esc(a.name)} <span class="badge" style="font-size: 0.6875rem">${this.esc(a.category || 'accessory')}</span></div>
-        ${linked.length ? `<div style="font-size:.8rem;color:var(--text-soft);margin-top:6px">${linked.length} pony${linked.length > 1 ? 'ies' : ''}: ${linked.map(p => `🦄 ${this.esc(p.name)}`).join(' · ')}</div>` : '<div style="font-size:.8rem;color:var(--text-soft);margin-top:6px">No pony linked</div>'}
+        ${linked.length ? `<div style="font-size:.8rem;color:var(--text-soft);margin-top:6px">${linked.length} ${linked.length > 1 ? 'ponies' : 'pony'}: ${linked.map(p => `${this.esc(p.name)}`).join(' · ')}</div>` : '<div style="font-size:.8rem;color:var(--text-soft);margin-top:6px">No pony linked</div>'}
       </div>`;
     }).join('');
     document.getElementById('tab-accessories').innerHTML = `
-      <h1 class="greet">🎀 Extras & Playsets</h1>
+      <h1 class="greet">Extras & Playsets</h1>
       <p class="sub">${total ? `${total} accessories & playsets` : 'Photos of playsets linked to your ponies'}${q || accFilter.cat !== 'all' ? ` · showing ${items.length}` : ''}</p>
       <div class="search-wrap"><input class="search" type="search" aria-label="Search accessories" placeholder="Search accessories..." value="${this.esc(accFilter.q)}" oninput="accFilter.q=this.value;Render.accessoryGallery()"></div>
       <div class="chips">${cats.map(c => `<button type="button" class="chip${accFilter.cat===c?' on':''}" onclick="accFilter.cat='${c}';Render.accessoryGallery()">${c === 'all' ? 'All' : c}</button>`).join('')}</div>
@@ -435,7 +435,7 @@ const Render = {
         <div class="fg"><label class="fl">Photo</label>${PhotoPicker.html('accPhoto', '', { multiple: false })}</div>
         <button type="button" class="btn-p" onclick="UI.addAccessoryFromGallery()">${uiIcon('plus')} Add Accessory</button>
       </div>
-      ${items.length ? cards : '<div style="text-align:center;padding:32px 24px"><div style="font-size:48px;margin-bottom:12px">🎀</div><div style="font-size:17px;font-weight:700;margin-bottom:8px">No Accessories Yet</div><div style="font-size:14px;color:var(--text-soft);max-width:260px;margin:0 auto">Add playsets, vehicles, and accessories to link them to your ponies above.</div></div>'}`;
+      ${items.length ? cards : '<div style="text-align:center;padding:32px 24px"><span class="pony-ph pony-ph--lg" aria-hidden="true"></span><div style="font-size:17px;font-weight:700;margin-bottom:8px">No Accessories Yet</div><div style="font-size:14px;color:var(--text-soft);max-width:260px;margin:0 auto">Add playsets, vehicles, and accessories to link them to your ponies above.</div></div>'}`;
   },
   async settings() {
     await StorageHealth.refreshEstimate();
@@ -453,7 +453,7 @@ const Render = {
       <p class="sub">Backup, display & tools</p>
       ${window.AppUpdate ? AppUpdate.settingsHtml() : ''}
       <div class="card">
-        <div class="section-title">Personalisation 🎨</div>
+        <div class="section-title">Personalisation</div>
         <p style="font-size:.85rem;color:var(--text-soft);margin-bottom:10px">Pick a colourful theme for your private collection log.</p>
         <div class="accent-swatches">${window.CollectorSuite ? CollectorSuite.accentPickerHtml(S.settings?.accentTheme || 'pink', 'Theme.setAccent') : ''}</div>
       </div>
@@ -488,7 +488,7 @@ const Render = {
         </div>
       </div>
       <div class="card">
-        <div class="section-title">Parent Lock 🔒</div>
+        <div class="section-title">Parent Lock</div>
         <p style="font-size:.85rem;color:var(--text-soft);margin-bottom:10px">Optional PIN for export, import, and delete.</p>
         <p style="font-size:.85rem;margin-bottom:10px">${pinOn ? 'App lock is on' : 'No app lock set'}</p>
         <button type="button" class="btn-g" style="width:100%;margin-bottom:8px" onclick="ParentGate.setup()">${pinOn ? 'Change PIN' : 'Set Parent PIN'}</button>
@@ -514,7 +514,7 @@ const Render = {
         <input type="file" id="g4BulkSettings" accept="image/*" multiple style="display:none" onchange="UI.runG4BulkImport([...this.files]);this.value=''">
       </div>
       <div class="card">
-        <div class="section-title">Backup & Restore 💾</div>
+        <div class="section-title">Backup & Restore</div>
         <p style="font-size:.85rem;color:var(--text-soft);margin-bottom:12px">Export your full collection to move to a new device. Import merges into this app.</p>
         <button type="button" class="btn-p" onclick="ParentGate.run('Export backup',Backup.export)">Export Backup</button>
         <button type="button" class="btn-g" style="width:100%;margin-top:10px" onclick="ParentGate.run('Import backup',()=>document.getElementById('importIn').click())">Import Backup</button>

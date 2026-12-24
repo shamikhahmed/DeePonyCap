@@ -112,7 +112,7 @@ const UI = {
     this.openSheet(`${Render.sheetHdr(title, 'UI.closeSheet()', { label: 'Save', act: 'UI.savePony()' })}
       <div class="photo-row">${photoGrid}</div>
       ${PhotoPicker.html('photoForm', 'UI.onPhoto(event)', { multiple: true })}
-      ${cat === 'mlp' ? `<div class="g4-bulk-panel"><label><input type="file" id="g4BulkIn" accept="image/*" multiple style="display:none" onchange="UI.onG4Bulk(event)"><span onclick="document.getElementById('g4BulkIn').click()">📦 Bulk photo import</span></label><p style="margin:6px 0 0;font-size:.75rem;color:var(--text-soft)">Select multiple photos — matches names from filenames or creates new ponies in this series.</p></div>` : ''}
+      ${cat === 'mlp' ? `<div class="g4-bulk-panel"><label><input type="file" id="g4BulkIn" accept="image/*" multiple style="display:none" onchange="UI.onG4Bulk(event)"><span onclick="document.getElementById('g4BulkIn').click()">Bulk photo import</span></label><p style="margin:6px 0 0;font-size:.75rem;color:var(--text-soft)">Select multiple photos — matches names from filenames or creates new ponies in this series.</p></div>` : ''}
       <p class="photo-hint">${photos.length?`${photos.length} photo(s) — tap star photo to set primary`:'Add up to 5 photos with camera or gallery'}</p>
       <div class="fg"><span class="fl" id="formCatLbl">Category</span><div class="sel-row" role="group" aria-labelledby="formCatLbl">${catOpts}</div></div>
       <div class="fg"><label class="fl" for="formCatalog">Log number</label><input class="inp" id="formCatalog" value="${Render.esc(f.catalogNumber)}" placeholder="Your collection # (optional)" oninput="formState.catalogNumber=this.value"></div>
@@ -127,13 +127,13 @@ const UI = {
       <div class="fg"><label class="fl" for="formShelf">Shelf / divider location</label><input class="inp" id="formShelf" list="shelfDL" value="${Render.esc(f.shelf)}" oninput="formState.shelf=this.value"><datalist id="shelfDL">${shelfList}</datalist></div>
       <div class="fg"><span class="fl" id="formOrigLbl">Original or Extra</span><div class="toggle-row" role="group" aria-labelledby="formOrigLbl">
         <button type="button" class="opt${f.isOriginal?' on':''}" onclick="UI.setForm('isOriginal',true)">Original ✓</button>
-        <button type="button" class="opt${!f.isOriginal?' on':''}" onclick="UI.setForm('isOriginal',false)">Extra 📦</button></div></div>
+        <button type="button" class="opt${!f.isOriginal?' on':''}" onclick="UI.setForm('isOriginal',false)">Extra</button></div></div>
       <div class="fg"><span class="fl" id="formCondLbl">Condition</span><div class="sel-row" role="group" aria-labelledby="formCondLbl">${cOpts}</div></div>
       <div class="fg"><span class="fl" id="formFavLbl">Favourite?</span><div class="toggle-row" role="group" aria-labelledby="formFavLbl">
         <button type="button" class="opt${f.isFavourite?' on':''}" onclick="UI.setForm('isFavourite',true)">❤️ Yes</button>
         <button type="button" class="opt${!f.isFavourite?' on':''}" onclick="UI.setForm('isFavourite',false)">No</button></div></div>
       <div class="fg"><span class="fl" id="formPlayLbl">Most Played?</span><div class="toggle-row" role="group" aria-labelledby="formPlayLbl">
-        <button type="button" class="opt${f.isMostPlayed?' on':''}" onclick="UI.setForm('isMostPlayed',true)">🎮 Yes</button>
+        <button type="button" class="opt${f.isMostPlayed?' on':''}" onclick="UI.setForm('isMostPlayed',true)">Yes</button>
         <button type="button" class="opt${!f.isMostPlayed?' on':''}" onclick="UI.setForm('isMostPlayed',false)">No</button></div></div>
       <div class="fg"><label class="fl" for="formAcquired">Year acquired</label><input class="inp" id="formAcquired" type="date" value="${f.acquiredDate}" oninput="formState.acquiredDate=this.value"></div>
       <div class="fg-row">
@@ -249,7 +249,7 @@ const UI = {
       } catch {}
     }
     formState.photo = formState.photos[0] || null;
-    this.renderForm(editingId?'Edit Pony':'Add Pony 🦄');
+    this.renderForm(editingId?'Edit Pony':'Add Pony');
   },
   setPrimaryPhoto(i) {
     const ph = formState.photos;
@@ -257,15 +257,15 @@ const UI = {
     const [p] = ph.splice(i, 1);
     ph.unshift(p);
     formState.photo = ph[0];
-    this.renderForm(editingId?'Edit Pony':'Add Pony 🦄');
+    this.renderForm(editingId?'Edit Pony':'Add Pony');
   },
   removePhoto(i) {
     formState.photos.splice(i, 1);
     formState.photo = formState.photos[0] || null;
-    this.renderForm(editingId?'Edit Pony':'Add Pony 🦄');
+    this.renderForm(editingId?'Edit Pony':'Add Pony');
   },
   async savePony() {
-    if (!formState.name.trim()) { Toast.show('Name is required 💕'); return; }
+    if (!formState.name.trim()) { Toast.show('Name is required'); return; }
     const dup = findDuplicate(formState.name, formState.series, editingId);
     if (dup && !editingId) {
       const ok = await CapConfirm({
@@ -281,14 +281,14 @@ const UI = {
     });
     if (editingId) S.ponies = S.ponies.map(p=>p.id===editingId?pony:p);
     else S.ponies.push(pony);
-    Store.save(); this.closeSheet(); Render.all(); Toast.show(editingId ? 'Pony updated ✨' : 'New pony added 🦄');
+    Store.save(); this.closeSheet(); Render.all(); Toast.show(editingId ? 'Pony updated' : 'New pony added');
     if (!editingId) { Confetti.burst(); Haptic.success(); }
     Achievements.checkAll(false);
   },
   detailPhotoPlaceholder(p) {
     const series = ponySeries(p);
     const g = seriesColorClass(series);
-    const emoji = seriesEmoji(series) || '🦄';
+    const emoji = PONY_PLACEHOLDER;
     return `<div class="detail-photo detail-photo-gen ${g}" style="background:linear-gradient(135deg,var(--${g}),var(--pink-lighter))">${emoji}</div>
       ${PhotoPicker.html('detailPhoto', 'UI.onDetailPhoto(event)', { multiple: true })}`;
   },
@@ -326,25 +326,25 @@ const UI = {
   sharePony(id) {
     const p = S.ponies.find(x=>x.id===id);
     if (!p) return;
-    const text = `🦄 ${p.name} — ${ponySeries(p)} ${TYPE_LABELS[p.type]} · ${p.colour||'My pony'} · DeePonyCap`;
+    const text = `${p.name} — ${ponySeries(p)} ${TYPE_LABELS[p.type]} · ${p.colour||'My pony'} · DeePonyCap`;
     if (navigator.share) navigator.share({ title: p.name, text }).catch(()=>{});
-    else { navigator.clipboard.writeText(text).then(()=>Toast.show('Copied to clipboard ✨')); }
+    else { navigator.clipboard.writeText(text).then(()=>Toast.show('Copied to clipboard')); }
   },
   shareShelf(shelfName) {
     const list = S.ponies.filter(p => (p.shelf || '').trim() === shelfName);
     if (!list.length) return;
     const preview = list.slice(0, 10).map(p => p.name).join(', ');
     const more = list.length > 10 ? ` +${list.length - 10} more` : '';
-    const text = `🗄️ ${shelfName} (${list.length} ponies): ${preview}${more} · DeePonyCap`;
+    const text = `${shelfName} (${list.length} ponies): ${preview}${more} · DeePonyCap`;
     if (navigator.share) navigator.share({ title: `${shelfName} shelf`, text }).catch(()=>{});
-    else { navigator.clipboard.writeText(text).then(()=>Toast.show('Shelf copied to clipboard ✨')); }
+    else { navigator.clipboard.writeText(text).then(()=>Toast.show('Shelf copied to clipboard')); }
   },
   renameShelf(oldName) {
     CapPrompt({ title: 'Rename shelf', defaultValue: oldName, confirmLabel: 'Rename' }).then((n) => {
       if (!n || !String(n).trim()) return;
       const nn = String(n).trim();
       S.ponies.forEach(p => { if ((p.shelf||'').trim() === oldName) p.shelf = nn; });
-      Store.save(); Render.shelves(); Toast.show('Shelf renamed ✨');
+      Store.save(); Render.shelves(); Toast.show('Shelf renamed');
     });
   },
   _shelfDragId: null,
@@ -383,7 +383,7 @@ const UI = {
     p.shelf = ns;
     Store.save();
     Render.shelves();
-    Toast.show(ns ? `Moved to ${ns} 🗄️` : 'Moved to unshelved 📦');
+    Toast.show(ns ? `Moved to ${ns}` : 'Moved to unshelved');
     Haptic.tap();
   },
   openMoveShelf(id) {
@@ -396,7 +396,7 @@ const UI = {
         const js = String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
         return `<button type="button" class="btn-g" onclick="UI.movePonyToShelf('${id}','${js}');UI.closeSheet()">${uiIcon('shelf')} ${Render.esc(s)}</button>`;
       }),
-      cur ? `<button type="button" class="btn-g" onclick="UI.movePonyToShelf('${id}','');UI.closeSheet()">📦 Unshelved</button>` : '',
+      cur ? `<button type="button" class="btn-g" onclick="UI.movePonyToShelf('${id}','');UI.closeSheet()">Unshelved</button>` : '',
       `<button type="button" class="btn-g" onclick="UI.promptNewShelf('${id}')">+ New shelf…</button>`
     ].filter(Boolean).join('');
     this.openSheet(`${Render.sheetHdr(`Move ${Render.esc(p.name)}`, 'UI.closeSheet()')}
@@ -445,7 +445,7 @@ const UI = {
       isFavourite: false, isMostPlayed: false, soldComps: [],
     });
     S.ponies.push(copy);
-    Store.save(); Render.all(); Toast.show('Pony cloned ✨');
+    Store.save(); Render.all(); Toast.show('Pony cloned');
     Haptic.tap();
     if (window.Excellence) Excellence.openPassport(copy.id);
     else this.openDetail(copy.id);
@@ -463,7 +463,7 @@ const UI = {
       if ((fromN ? s === fromN : !s)) { p.shelf = toN; n++; }
     });
     if (!n) { Toast.show('No ponies matched that shelf'); return; }
-    Store.save(); Render.all(); Toast.show(`Moved ${n} ponies to ${toN} ✨`);
+    Store.save(); Render.all(); Toast.show(`Moved ${n} ponies to ${toN}`);
   },
   async bulkFavoriteShelf() {
     const shelf = await CapPrompt({ title: 'Favorite shelf', body: 'Leave blank for unshelved', defaultValue: '', confirmLabel: 'Favorite' });
@@ -492,7 +492,7 @@ const UI = {
       if ((sn ? s === sn : !s) && p.isOriginal) { p.isOriginal = false; n++; }
     });
     if (!n) { Toast.show('No originals on that shelf'); return; }
-    Store.save(); Render.all(); Toast.show(`Marked ${n} as extras 📦`);
+    Store.save(); Render.all(); Toast.show(`Marked ${n} as extras`);
   },
   restoreRecovery() {
     ParentGate.run('Restore recovery snapshot', async () => {
@@ -514,7 +514,7 @@ const UI = {
         }
         S = { ...S, ...data, ponies: (data.ponies || []).map(normalizePony) };
         await Store._hydratePhotos();
-        Store.save(); Render.all(); Toast.show('Recovery snapshot restored 💾');
+        Store.save(); Render.all(); Toast.show('Recovery snapshot restored');
       } catch {
         Toast.show('Recovery snapshot was invalid');
       }
@@ -526,7 +526,7 @@ const UI = {
     Store.save();
     if (S.settings?.hapticsEnabled) Haptic.tap();
     Render.settings();
-    Toast.show(S.settings?.hapticsEnabled ? 'Haptics on ✨' : 'Haptics off');
+    Toast.show(S.settings?.hapticsEnabled ? 'Haptics on' : 'Haptics off');
   },
   async addSoldComp(id) {
     const amountRaw = await CapPrompt({ title: 'Sold price ($)', placeholder: '0.00', confirmLabel: 'Next' });
@@ -545,7 +545,7 @@ const UI = {
     });
     Store.save();
     this.openDetail(id);
-    Toast.show('Sold comp logged 📊');
+    Toast.show('Sold comp logged');
   },
   addWish() {
     const name = document.getElementById('wName').value.trim();
@@ -565,7 +565,7 @@ const UI = {
     };
     const finish = (item) => {
       S.wishlist.push(item);
-      Store.save(); Render.wishlist(); Toast.show('Added to wishlist 💫');
+      Store.save(); Render.wishlist(); Toast.show('Added to wishlist');
       Haptic.tap();
     };
     if (file) {
@@ -590,7 +590,7 @@ const UI = {
     const ponyId = document.getElementById('accPony')?.value || '';
     S.accessories = S.accessories || [];
     S.accessories.push({ id: uid(), name, category: 'accessory', ponyIds: ponyId ? [ponyId] : [], photo: null, photos: [], addedAt: Date.now() });
-    Store.save(); Render.settings(); Toast.show('Accessory added ✨');
+    Store.save(); Render.settings(); Toast.show('Accessory added');
   },
   async addAccessoryFromGallery() {
     const name = document.getElementById('accNameGal')?.value?.trim();
@@ -604,7 +604,7 @@ const UI = {
     const cat = document.getElementById('accCatGal')?.value || 'accessory';
     S.accessories = S.accessories || [];
     S.accessories.push({ id: uid(), name, category: cat, ponyIds: ponyId ? [ponyId] : [], photo, photos: photo ? [photo] : [], addedAt: Date.now() });
-    Store.save(); Render.accessoryGallery(); Toast.show('Accessory added ✨');
+    Store.save(); Render.accessoryGallery(); Toast.show('Accessory added');
   },
   openAccessory(id) {
     const a = (S.accessories || []).find(x => x.id === id);
@@ -612,8 +612,8 @@ const UI = {
     const ph = a.photo || (a.photos && a.photos[0]) || '';
     const linked = (a.ponyIds || []).map(pid => S.ponies.find(p => p.id === pid)).filter(Boolean);
     this.openSheet(`${Render.sheetHdr(Render.esc(a.name), 'UI.closeSheet()')}
-      ${ph ? `<img src="${ph}" style="width:100%;border-radius:var(--r);margin-bottom:12px" alt="${Render.esc(a.name)}">` : '<div style="text-align:center;font-size:3rem;padding:24px" aria-hidden="true">🎀</div>'}
-      ${linked.length ? `<div class="section-title">Linked ponies</div>${linked.map(p => `<div role="button" tabindex="0" style="padding:8px 0;cursor:pointer;min-height:44px" aria-label="Open ${Render.esc(p.name)}" onclick="UI.closeSheet();UI.openDetail('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();UI.closeSheet();UI.openDetail('${p.id}')}">🦄 ${Render.esc(p.name)} · G${p.generation}</div>`).join('')}` : '<p style="font-size:.85rem;color:var(--text-soft)">No pony linked</p>'}
+      ${ph ? `<img src="${ph}" style="width:100%;border-radius:var(--r);margin-bottom:12px" alt="${Render.esc(a.name)}">` : '<div style="text-align:center;font-size:3rem;padding:24px" aria-hidden="true"></div>'}
+      ${linked.length ? `<div class="section-title">Linked ponies</div>${linked.map(p => `<div role="button" tabindex="0" style="padding:8px 0;cursor:pointer;min-height:44px" aria-label="Open ${Render.esc(p.name)}" onclick="UI.closeSheet();UI.openDetail('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();UI.closeSheet();UI.openDetail('${p.id}')}">${Render.esc(p.name)} · G${p.generation}</div>`).join('')}` : '<p style="font-size:.85rem;color:var(--text-soft)">No pony linked</p>'}
       <button type="button" class="btn-d" style="width:100%;margin-top:12px" onclick="UI.delAccessory('${a.id}');UI.closeSheet()">Remove</button>`);
   },
   delAccessory(id) {
@@ -661,7 +661,7 @@ const UI = {
     }
     Store.save();
     Render.all();
-    Toast.show(n ? `Compressed ${n} photo(s) 💾` : 'Photos already optimized');
+    Toast.show(n ? `Compressed ${n} photo(s)` : 'Photos already optimized');
   }
 };
 

@@ -49,6 +49,8 @@
 <link rel="stylesheet" href="css/identity.css">
 <link rel="stylesheet" href="css/design/system.css">
 <link rel="stylesheet" href="css/design/deepony.css">
+<link rel="preload" as="image" href="assets/welcome.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="css/cap-poster.css">
 </head>
 <body data-cap-app="1">
 <a href="#main" class="cap-skip-link skip-link">Skip to content</a>
@@ -59,30 +61,16 @@
 <div id="offlineBanner" class="offline-banner" hidden role="alert" aria-live="assertive">No internet — DeePonyCap works offline</div>
 <script>(function(){function u(){var b=document.getElementById('offlineBanner');if(b){b.hidden=navigator.onLine;}}window.addEventListener('online',u);window.addEventListener('offline',u);u();})();</script>
 
-<div class="splash" id="splash">
-  <div class="splash-case" aria-hidden="true">
-    <div class="splash-case__lid"></div>
-    <div class="splash-case__base">
-      <div class="splash-case__rainbow"></div>
-      <div class="splash-case__sparkle">🦄</div>
+<div id="splash" class="cap-poster cap-poster--fixed cap-poster--splash">
+    <img class="cap-poster__art" src="assets/welcome.webp" alt="" width="900" height="1440">
+    <div class="cap-poster__copy">
+      <p class="cap-poster__line">DeePonyCap</p>
+      <p class="cap-poster__sub">Your collection, all in one place</p>
     </div>
   </div>
-  <div class="splash-title">DeePonyCap</div>
-  <div class="splash-sub">Collection tracker</div>
-  <div class="splash-bar"><div id="splashFill"></div></div>
-</div>
 
 <div class="onboard hide" id="onboard">
-  <div class="onboard-card" id="ob1">
-    <div class="onboard-dots"><i class="on"></i><i></i><i></i></div>
-    <div class="onboard-emoji">🦄✨</div>
-    <h1>Welcome, Collector!</h1>
-    <p>Track your figures, shelves and wishlist — all on this device.</p>
-    <div class="ob-actions">
-      <button class="btn-p shimmer" onclick="OB.next(2)">Let's Go! →</button>
-      <button class="btn-g" onclick="OB.finish(true)">Skip intro</button>
-    </div>
-  </div>
+  <div id="ob1"><div class="cap-poster cap-poster--page"><img class="cap-poster__art" src="assets/welcome.webp" alt="" width="900" height="1440"><div class="cap-poster__copy"><p class="cap-poster__name">DeePonyCap</p><h1 class="cap-poster__line">Every little one has a home.</h1><p class="cap-poster__sub">Track your figures, shelves and wishlist. It all stays on this device.</p><button type="button" class="cap-poster__go" onclick="OB.next(2)">Start my collection</button><button type="button" class="cap-poster__alt" onclick="OB.finish(true)">Skip intro</button></div></div></div>
   <div class="onboard-card" id="ob2" style="display:none">
     <div class="onboard-dots"><i></i><i class="on"></i><i></i></div>
     <div class="onboard-emoji">🌟💖</div>

@@ -1,8 +1,8 @@
 importScripts('./js/version.js');
 
-const CACHE = self.SW_CACHE || 'deeponycap-v401';
+const CACHE = self.SW_CACHE || 'deeponycap-v402';
 const ASSETS = [
-  './css/app.css',
+  './css/app.css', './css/cap-poster.css', './assets/welcome.webp', './assets/scene.webp',
   './css/tokens.css', './css/ios-tokens.css',
   './css/cascade.css', './css/design/tokens.css', './css/design/system.css', './css/design/deepony.css',
   './js/scroll-lock.js', './js/hig-dt.js',

@@ -411,7 +411,7 @@ html.reduce-motion .confetti-wrap{display:none}
 .log-chips,.mcd-country-chips{margin-bottom:10px}
 .log-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
 .view-toggle{display:flex;gap:6px;flex-shrink:0}
-.view-toggle .opt{padding:8px 12px;font-size:.75rem}
+.view-toggle .opt{padding:8px 12px;min-height:44px;font-size:.8125rem}
 .log-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px 14px;border-radius:16px;border:2px solid rgba(249,168,212,.28);background:var(--bg-card)}
 .log-table{width:100%;min-width:640px;border-collapse:collapse;font-size:.78rem}
 .log-table th,.log-table td{padding:10px 8px;text-align:left;border-bottom:1px solid rgba(249,168,212,.2);vertical-align:top}

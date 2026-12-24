@@ -1,3 +1,15 @@
+## [4.1.0] — 2026-12-24 · One object per app
+
+- New splash and welcome screens built around an original toy unicorn, modelled and rendered for this app in Blender.
+- The stable opens with the unicorn. The bottom bar is light and readable again in the light theme.
+- Checked at phone, short phone, tablet and computer sizes, in light and dark.
+- CSV files you export can now be imported again with nothing lost. Before, the columns were mixed up. Older CSV files still work.
+- The CSV now keeps the price you paid separate from today's value.
+
+## [Unreleased] — 2026-12-24
+
+- The Register and Cards buttons are thumb size.
+
 ## Gallery Wave 2 — 2026-11-26
 
 <!-- gallery-regen: 2026-11-26 DeePonyCap Wave 2 -->

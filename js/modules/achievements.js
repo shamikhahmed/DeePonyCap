@@ -20,7 +20,7 @@ const Achievements = {
     if (!S.settings?.collectorMode) {
       Confetti.burst();
       Haptic.success();
-      Toast.show(`Unlocked: ${a.t} 🎉`);
+      Toast.show(`Unlocked: ${a.t}`);
     }
   },
   /** Checks all achievement definitions against current state and unlocks any newly earned ones. */
@@ -36,7 +36,7 @@ const Achievements = {
       if (!silent && !S.settings?.collectorMode) {
         Confetti.burst();
         Haptic.success();
-        Toast.show(`Unlocked: ${fresh.map(x => x.t).join(' · ')} 🎉`);
+        Toast.show(`Unlocked: ${fresh.map(x => x.t).join(' · ')}`);
       }
     }
     return fresh;

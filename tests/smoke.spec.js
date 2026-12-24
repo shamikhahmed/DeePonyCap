@@ -36,7 +36,7 @@ test.describe('DeePonyCap smoke', () => {
     await page.waitForFunction(() => document.getElementById('app')?.style.display === 'flex', { timeout: 15000 });
     await page.getByRole('button', { name: 'Settings' }).click();
     await expect(page.locator('#tab-settings.on')).toBeVisible();
-    await expect(page.getByText('Parent Lock 🔒')).toBeVisible();
+    await expect(page.getByText('Parent Lock', { exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: /Privacy Policy/i })).toHaveAttribute('href', 'privacy.html');
     await expect(page.getByText(/On-device only|independent collection tracker/i).first()).toBeVisible();
   });

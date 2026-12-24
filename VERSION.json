@@ -1,10 +1,10 @@
 {
   "name": "DeePonyCap",
-  "version": "4.0.1",
-  "buildDate": "2026-10-19",
+  "version": "4.1.0",
+  "buildDate": "2026-12-24",
   "channel": "stable",
-  "swCache": "deeponycap-v401",
-  "updated": "2026-11-26",
-  "notes": "4.0.1: finish-matrix Add btn; cascade link (no SW @import 404); axe labels/contrast",
+  "swCache": "deeponycap-v402",
+  "updated": "2026-12-24",
+  "notes": "4.1.0: finish-matrix Add btn; cascade link (no SW @import 404); axe labels/contrast",
   "motionContract": "capricorn-tooling/shared/design-system/MOTION.md"
 }

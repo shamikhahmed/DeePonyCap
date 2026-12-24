@@ -5,18 +5,18 @@ const STORAGE_KEY_V1 = 'deePonyOS_v1';
 const STORAGE_KEY_V1_LEGACY = 'deeponycap_v1';
 const PAGE_SIZE = 40;
 const SERIES_COLORS = ['g1', 'g2', 'g3', 'g4', 'g5'];
-const SERIES_EMOJI = ['💜', '💚', '💙', '💛', '🩷'];
+const SERIES_EMOJI = ['', '', '', '', ''];
 /** @deprecated use seriesColorClass / seriesEmoji — kept for older call sites */
 const GEN_COLORS = {1:'g1',2:'g2',3:'g3',4:'g4',5:'g5'};
-const GEN_EMOJI = {1:'💜',2:'💚',3:'💙',4:'💛',5:'🩷'};
+const GEN_EMOJI = {1:'',2:'',3:'',4:'',5:''};
 const TYPE_LABELS = {
-  mlp: '🦄 Figure',
-  filly: '🎀 Filly',
-  velvet: '🧸 Soft',
-  palace_pet: '🏰 Pet',
-  special: '✨ Special',
-  mcdonalds: '🍟 Promo',
-  other_brand: '🐴 Other',
+  mlp: 'Figure',
+  filly: 'Filly',
+  velvet: 'Soft',
+  palace_pet: 'Pet',
+  special: 'Special',
+  mcdonalds: 'Promo',
+  other_brand: 'Other',
 };
 const TYPE_KEYS = ['mlp', 'filly', 'velvet', 'palace_pet', 'special'];
 const CATEGORY_LABELS = {
@@ -24,7 +24,7 @@ const CATEGORY_LABELS = {
   other: 'Other brand',
   mcdonalds: 'Promo toy',
 };
-const COND_LABELS = { mint: '✨ Mint', good: '👍 Good', played: '🎮 Played', loved: '💕 Loved' };
+const COND_LABELS = { mint: 'Mint', good: 'Good', played: 'Played', loved: 'Loved' };
 const SIZE_LABELS = { mini: 'Mini', standard: 'Standard', large: 'Large', extra_large: 'XL' };
 const SHELF_SUGGEST = ['Shelf 1', 'Shelf 2', 'Windowsill', 'Display Case', 'Box'];
 const STORAGE_LIMIT = 5 * 1024 * 1024;
@@ -37,12 +37,13 @@ function seriesColorClass(seriesOrGen) {
   return SERIES_COLORS[(idx >= 0 ? idx : hashStr(name)) % SERIES_COLORS.length];
 }
 
-function seriesEmoji(seriesOrGen) {
-  if (typeof seriesOrGen === 'number' && GEN_EMOJI[seriesOrGen]) return GEN_EMOJI[seriesOrGen];
-  const list = (window.S && S.seriesList) || [];
-  const name = typeof seriesOrGen === 'string' ? seriesOrGen : String(seriesOrGen || '');
-  const idx = Math.max(0, list.findIndex(s => String(s).toLowerCase() === String(name).toLowerCase()));
-  return SERIES_EMOJI[(idx >= 0 ? idx : hashStr(name)) % SERIES_EMOJI.length];
+/* Shown where a pony has no photo yet: the app's own toy, never an emoji. */
+const PONY_PLACEHOLDER = '<span class="pony-ph" aria-hidden="true"></span>';
+if (typeof window !== 'undefined') window.PONY_PLACEHOLDER = PONY_PLACEHOLDER;
+
+/* Series used to carry a coloured heart. The colour chip already says it, so this stays empty. */
+function seriesEmoji() {
+  return '';
 }
 
 function hashStr(s) {

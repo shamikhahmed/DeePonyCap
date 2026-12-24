@@ -25,18 +25,18 @@ const CollectorSuite = (() => {
     const sections = list.map(name => ({
       id: seriesSlug(name),
       label: name,
-      emoji: (typeof seriesEmoji === 'function' ? seriesEmoji(name) : '✨'),
+      emoji: (typeof seriesEmoji === 'function' ? seriesEmoji(name) : ''),
       series: name,
     }));
-    sections.push({ id: 'other', label: 'Other', emoji: '🐴', cat: 'other' });
-    sections.push({ id: 'mcd', label: 'Promo toys', emoji: '🍟', cat: 'mcdonalds' });
+    sections.push({ id: 'other', label: 'Other', emoji: '', cat: 'other' });
+    sections.push({ id: 'mcd', label: 'Promo toys', emoji: '', cat: 'mcdonalds' });
     return sections;
   }
 
   /** Compatibility alias — prefer logSections() */
   const LOG_SECTIONS = [
-    { id: 'other', label: 'Other', emoji: '🐴', cat: 'other' },
-    { id: 'mcd', label: 'Promo toys', emoji: '🍟', cat: 'mcdonalds' },
+    { id: 'other', label: 'Other', emoji: '', cat: 'other' },
+    { id: 'mcd', label: 'Promo toys', emoji: '', cat: 'mcdonalds' },
   ];
 
   function ponyCategory(p) {
@@ -180,19 +180,19 @@ const CollectorSuite = (() => {
   function renderMcdRegister(list) {
     const groups = groupMcDonalds(list);
     if (!groups.length) {
-      return '<div class="empty"><span>🍟</span><p>No promo toys in this log yet.</p></div>';
+      return '<div class="empty"><p>No promo toys in this log yet.</p></div>';
     }
     return groups.map(g => {
       const yearBlocks = g.yearGroups.map(yg => `
         <div class="mcd-year-block">
-          <h4 class="mcd-year-hdr">📅 ${esc(yg.year)} <span class="mcd-year-count">${yg.ponies.length}</span></h4>
+          <h4 class="mcd-year-hdr">${esc(yg.year)} <span class="mcd-year-count">${yg.ponies.length}</span></h4>
           <div class="log-table-wrap mcd-table-wrap">
             <table class="log-table"><thead>${logHead('mcd', true)}</thead>
             <tbody>${yg.ponies.map(p => logRow(p, 'mcd')).join('')}</tbody></table>
           </div>
         </div>`).join('');
       return `<section class="mcd-country-group card">
-        <h3 class="mcd-country-hdr">🌍 ${esc(g.country)} <span class="mcd-country-count">${g.yearGroups.reduce((n, y) => n + y.ponies.length, 0)} ponies</span></h3>
+        <h3 class="mcd-country-hdr">${esc(g.country)} <span class="mcd-country-count">${g.yearGroups.reduce((n, y) => n + y.ponies.length, 0)} ponies</span></h3>
         ${yearBlocks}
       </section>`;
     }).join('');
@@ -281,7 +281,7 @@ const CollectorSuite = (() => {
         const inner = g.yearGroups.map(yg => `
           <h3>${E(g.country)} · ${E(yg.year)} (${yg.ponies.length})</h3>
           ${printTable('mcd', yg.ponies, true)}`).join('');
-        return `<section class="print-group"><h2>🍟 ${E(g.country)}</h2>${inner}</section>`;
+        return `<section class="print-group"><h2>${E(g.country)}</h2>${inner}</section>`;
       }).join('');
     } else {
       const sorted = sortLogPonies(list, filter.logSort || 'name');
@@ -353,7 +353,7 @@ ${body || '<p style="text-align:center;padding:20mm">No ponies in this log yet.<
       <div class="chips log-chips">${chips}</div>
       ${mcdChips}
       <div class="log-toolbar">
-        <button type="button" class="btn-p log-print-btn" onclick="CollectorSuite.exportGenerationLogPrint('${section}')">🖨️ Print / Save PDF</button>
+        <button type="button" class="btn-p log-print-btn" onclick="CollectorSuite.exportGenerationLogPrint('${section}')">Print / Save PDF</button>
         <div class="sort-row" style="margin:0;flex:1">
           <label for="logSort">Sort</label>
           <select id="logSort" class="sort-select" onchange="logFilter.logSort=this.value;Render.logs()"${section === 'mcd' ? ' disabled title="Promo log is grouped by country and year"' : ''}>
@@ -363,8 +363,8 @@ ${body || '<p style="text-align:center;padding:20mm">No ponies in this log yet.<
           </select>
         </div>
         <div class="view-toggle">
-          <button type="button" class="opt${view === 'register' ? ' on' : ''}" onclick="logFilter.logView='register';Render.logs()">📋 Register</button>
-          <button type="button" class="opt${view === 'cards' ? ' on' : ''}" onclick="logFilter.logView='cards';Render.logs()">🖼️ Cards</button>
+          <button type="button" class="opt${view === 'register' ? ' on' : ''}" onclick="logFilter.logView='register';Render.logs()">Register</button>
+          <button type="button" class="opt${view === 'cards' ? ' on' : ''}" onclick="logFilter.logView='cards';Render.logs()">Cards</button>
         </div>
       </div>
       ${view === 'cards' ? cards : table}`;
@@ -382,10 +382,10 @@ ${body || '<p style="text-align:center;padding:20mm">No ponies in this log yet.<
     const total = (state.ponies || []).length;
 
     const shelfBlock = (name, ponies) => {
-      const label = name === '__unshelved__' ? '📦 Unshelved' : `🗄️ ${esc(name)}`;
+      const label = name === '__unshelved__' ? 'Unshelved' : `${esc(name)}`;
       const slots = ponies.map(p => {
         const ph = ponyPhotoFn(p);
-        const emoji = (window.GEN_EMOJI && GEN_EMOJI[p.generation]) || '🦄';
+        const emoji = PONY_PLACEHOLDER;
         const g = (window.GEN_COLORS && GEN_COLORS[p.generation]) || 'g5';
         const open = `Excellence.openPassport('${p.id}')`;
         return `<button type="button" class="map-slot" onclick="${open}" aria-label="${esc(p.name)} on ${name === '__unshelved__' ? 'unshelved' : name}">
@@ -401,12 +401,12 @@ ${body || '<p style="text-align:center;padding:20mm">No ponies in this log yet.<
     };
 
     container.innerHTML = `
-      <h1 class="greet">🗺️ Pony Map</h1>
+      <h1 class="greet">Pony Map</h1>
       <p class="sub">${total} ponies across ${keys.length + (unshelved.length ? 1 : 0)} locations · tap any pony for full details</p>
       <button type="button" class="btn-g" style="width:100%;margin-bottom:14px" onclick="Render.shelfOrganize()">↕ Organize shelves (drag & move)</button>
       ${keys.map(k => shelfBlock(k, shelves[k])).join('')}
       ${unshelved.length ? shelfBlock('__unshelved__', unshelved) : ''}
-      ${!total ? '<div class="empty"><span>🗺️</span><p>Add ponies with a shelf name to see them on your map.</p></div>' : ''}`;
+      ${!total ? '<div class="empty"><p>Add ponies with a shelf name to see them on your map.</p></div>' : ''}`;
   }
 
   function applyAccent(themeId) {
