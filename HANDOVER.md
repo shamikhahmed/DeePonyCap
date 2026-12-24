@@ -9,7 +9,7 @@
 Track your collection, shelves and wishlist. Offline PWA by Capricorn Systems. Independent collectible tracker (D-04 — no third-party IP).
 
 ## Facts
-**Version:** 4.1.1  
+**Version:** 4.1.2  
 **SW cache:** `deeponycap-v402`  
 **Live:** https://shamikhahmed.github.io/DeePonyCap/  
 **Repo:** https://github.com/shamikhahmed/DeePonyCap  

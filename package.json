@@ -1,6 +1,6 @@
 {
   "name": "deeponycap",
-  "version": "4.1.1",
+  "version": "4.1.2",
   "private": true,
   "scripts": {
     "ios:check": "node scripts/ios-behaviour-check.mjs",

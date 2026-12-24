@@ -1,3 +1,7 @@
+## [4.1.2] — 2026-12-24 · One object per app
+
+- New presentation with the app's own object and real screens.
+
 ## [4.1.1] — 2026-12-24 · One object per app
 
 - The map shows each pony's name. Before, only the series could be read.

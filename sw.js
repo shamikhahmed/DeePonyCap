@@ -1,6 +1,6 @@
 importScripts('./js/version.js');
 
-const CACHE = self.SW_CACHE || 'deeponycap-v403';
+const CACHE = self.SW_CACHE || 'deeponycap-v404';
 const ASSETS = [
   './css/app.css', './css/cap-poster.css', './assets/welcome.webp', './assets/scene.webp',
   './css/tokens.css', './css/ios-tokens.css',

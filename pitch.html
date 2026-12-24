@@ -1,431 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#C4367A">
-<title>DeePonyCap — Pitch Deck</title>
-<link rel="stylesheet" href="css/fonts-pitch.css">
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--accent:#c4367a;--pink:#C4367A;--purple:#9B4B7A;--mint:#6EE7B7;--yellow:#FCD34D;
-  --muted:rgba(255,255,255,.55);--dim:rgba(255,255,255,.25);font-size:16px}
-html{scroll-behavior:smooth}
-body{font-family:Inter,-apple-system,sans-serif;background:#0d0810;color:#fff;overflow-x:hidden}
-.slide{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:72px 40px;position:relative;text-align:center;overflow:hidden}
-@media(max-width:600px){.slide{padding:64px 22px}}
-.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
-.reveal.visible{opacity:1;transform:none}
-.reveal-left{opacity:0;transform:translateX(-50px);transition:opacity .8s,transform .8s}
-.reveal-left.visible{opacity:1;transform:none}
-.reveal-right{opacity:0;transform:translateX(50px);transition:opacity .8s,transform .8s}
-.reveal-right.visible{opacity:1;transform:none}
-.delay-1{transition-delay:.1s}.delay-2{transition-delay:.2s}.delay-3{transition-delay:.35s}.delay-4{transition-delay:.5s}
-#nav-dots{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:100;display:flex;flex-direction:column;gap:8px}
-.nav-dot{width:8px;height:8px;border-radius:50%;border:none;background:rgba(255,255,255,.25);cursor:pointer;transition:all .3s}
-.nav-dot.active{background:var(--pink);transform:scale(1.4)}
-#export-btn{position:fixed;top:16px;right:16px;z-index:100;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;padding:8px 16px;border-radius:99px;font-size:12px;cursor:pointer;font-family:inherit}
-h1{font-size:clamp(3rem,12vw,7rem);font-weight:900;letter-spacing:-.05em;line-height:1}
-h2{font-size:clamp(1.6rem,4.5vw,2.8rem);font-weight:800;letter-spacing:-.03em;margin-bottom:1rem}
-.sub{color:var(--muted);font-size:clamp(1rem,2.2vw,1.2rem);max-width:580px;line-height:1.7;margin:0 auto 2rem}
-.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.badge{background:rgba(196,54,122,.1);border:1px solid rgba(196,54,122,.3);border-radius:99px;padding:10px 18px;font-size:.85rem;font-weight:600}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:760px;width:100%;margin-top:2rem;text-align:left}
-@media(max-width:600px){.cards{grid-template-columns:1fr}}
-.card{background:rgba(255,255,255,.04);border:1px solid rgba(196,54,122,.15);border-radius:18px;padding:20px;transition:border-color .3s,transform .3s}
-.card:hover{border-color:rgba(196,54,122,.4);transform:translateY(-4px)}
-.card h3{font-size:1rem;margin-bottom:.4rem}
-.card p{font-size:.85rem;color:var(--muted);line-height:1.55}
-.btn-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:2rem}
-.btn{padding:16px 28px;border-radius:99px;font-weight:700;font-size:.95rem;text-decoration:none;border:none;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:8px}
-.btn-p{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;box-shadow:0 8px 28px rgba(196,54,122,0.35)}
-.btn-s{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);color:#fff}
-.section-title{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;margin-bottom:2rem}
-/* mock phone */
-.phone{width:min(100%,280px);border-radius:24px;overflow:hidden;border:2px solid rgba(196,54,122,.3);
-  box-shadow:0 20px 50px rgba(196,54,122,0.2);background:#FFF5F8;text-align:left;color:#1F2937;margin:0 auto}
-.phone-h{padding:10px;background:linear-gradient(90deg,#FFE5F0,#fff);font-size:11px;font-weight:800;color:var(--pink);text-align:center}
-.phone-b{padding:14px;position:relative;min-height:260px}
-.big-num{font-size:3.5rem;font-weight:800;color:var(--pink);text-align:center;line-height:1}
-.rainbow{display:flex;height:8px;border-radius:99px;overflow:hidden;margin:10px 0}
-.rainbow span{flex:1}
-.gen-pill{display:inline-block;padding:4px 10px;border-radius:99px;font-size:9px;font-weight:800;color:#fff;margin:2px}
-.g1{background:#9B4B7A}.g2{background:#6EE7B7;color:#1F2937}.g3{background:#93C5FD;color:#1F2937}
-.g4{background:#FCD34D;color:#1F2937}.g5{background:#C4367A}
-.wish{border-radius:10px;padding:8px 10px;margin-bottom:6px;background:#fff;font-size:10px;font-weight:700;border-left:4px solid}
-.wish.must{border-color:#F87171}.wish.want{border-color:#FCD34D}.wish.someday{border-color:#6EE7B7}
-.mock-fab{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:var(--pink);
-  color:#fff;font-size:1.4rem;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(196,54,122,.4)}
-.steps{display:flex;flex-wrap:wrap;gap:0;justify-content:center;max-width:800px}
-.step{flex:1;min-width:180px;max-width:220px;padding:24px 16px;text-align:center}
-.step-num{font-size:3rem;font-weight:900;color:var(--pink);opacity:.3;line-height:1}
-.step h3{font-size:1rem;font-weight:700;margin:.5rem 0}
-.step p{font-size:.85rem;color:var(--muted);line-height:1.5}
-.persona-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:720px;width:100%}
-@media(max-width:600px){.persona-grid{grid-template-columns:1fr}}
-.sparkle{position:absolute;font-size:1rem;animation:sparkFloat 3s ease-in-out infinite;opacity:0;pointer-events:none}
-@keyframes sparkFloat{0%,100%{opacity:0;transform:translateY(0) scale(0)}40%,60%{opacity:1;transform:translateY(-16px) scale(1)}}
-#s1{background:#0d0810}
-#s1-grad{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(196,54,122,.2) 0%,transparent 70%),radial-gradient(ellipse 50% 40% at 80% 20%,rgba(196,54,122,.12) 0%,transparent 60%)}
-.s1-logo{font-size:clamp(4rem,10vw,6rem);animation:float 4s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-.s1-text{font-size:clamp(3.5rem,12vw,8rem);font-weight:900;letter-spacing:-.05em;
-  background:linear-gradient(135deg,#fff 30%,var(--pink) 70%,var(--purple) 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-#s2{background:radial-gradient(ellipse 100% 80% at 50% 100%,rgba(80,20,40,.6) 0%,transparent 70%),#0a0508}
-#s3{background:#080508}
-#s4{background:#0d0810}
-#s5{background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(196,54,122,.18) 0%,transparent 70%),#0d0810}
-.trust{max-width:560px;margin:2rem auto 0;padding:20px 24px;border-radius:20px;
-  background:rgba(196,54,122,.06);border:1px solid rgba(196,54,122,.2);font-weight:600;line-height:1.6}
-@media print{#nav-dots,#export-btn{display:none!important}.slide{page-break-after:always;min-height:100vh}.reveal,.reveal-left,.reveal-right{opacity:1!important;transform:none!important}}
-
-.deck-shot{display:block;width:100%;height:auto;margin:0;object-fit:cover;object-position:top center}
-.phone-b:has(.deck-shot),.phone-body:has(.deck-shot),.phone-screen:has(.deck-shot),.phone-inner:has(.deck-shot),.term-b:has(.deck-shot){padding:0!important;min-height:0!important;overflow:hidden}
-.term-b .deck-shot{border-radius:0 0 12px 12px}
-.deck-shot-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:1.5rem 0}
-.deck-shot-frame{width:min(100%,280px);border-radius:24px;overflow:hidden;border:2px solid rgba(255,255,255,.12);box-shadow:0 20px 50px rgba(0,0,0,.35)}
-
-
-.qr-section{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:1.75rem}
-.qr-box{width:168px;height:168px;background:#fffaf3;border-radius:18px;padding:8px;display:flex;align-items:center;justify-content:center;border:2px solid #c9a227;box-shadow:0 12px 40px rgba(0,0,0,.35),0 0 0 1px rgba(201,162,39,.28)}
-.qr-box img{width:148px;height:148px;display:block;border-radius:10px}
-.qr-label{font-size:.75rem;color:rgba(255,255,255,.45);letter-spacing:.08em;text-transform:uppercase}
-
+<title>DeePonyCap: Every little one has a home.</title>
+<meta name="description" content="Track your collection, shelves and wishlist.">
+<meta name="theme-color" content="#e1d8d9">
+<style>:root{--ground:#e1d8d9;--ink:#43213a;--dim:#70455f;--accent:#b02d72;--on:#ffffff;--second:#e1d8d9}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ground);-webkit-text-size-adjust:100%}
+body{background:var(--ground);color:var(--ink);font:400 19px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;font-weight:700;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(44px,6.4vw,104px)}h2{font-size:clamp(36px,4.6vw,76px)}h3{font-size:22px;font-weight:650;letter-spacing:-.01em;margin-bottom:10px}
+img{display:block;max-width:100%}
+.s{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;padding:clamp(28px,6vw,96px);background:var(--ground);color:var(--ink);display:grid;align-content:center;isolation:isolate}
+.lead{font-size:clamp(19px,1.7vw,27px);line-height:1.42;color:var(--dim);max-width:30em;margin-top:22px;text-wrap:pretty}
+.name{font-weight:600;font-size:clamp(18px,1.5vw,24px);margin-bottom:16px}
+.cover__obj{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;z-index:-1}
+.cover__txt{max-width:min(46%,760px)}
+.say{align-content:center}
+.say p{font:700 clamp(34px,5.2vw,86px)/1.08 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;letter-spacing:-.035em;max-width:17em;text-wrap:balance}
+.feat{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,6vw,110px);align-items:center;padding-block:0}
+.feat__txt p{font-size:clamp(19px,1.7vw,27px);line-height:1.45;color:var(--dim);margin-top:22px;max-width:24em;text-wrap:pretty}
+.feat--flip .feat__txt{order:2}
+.feat__pic{position:relative;height:100vh;height:100svh;display:flex;justify-content:center;align-items:center;gap:28px}
+.phone{flex:none;height:min(80%,720px);aspect-ratio:390/844;border-radius:46px;overflow:hidden;background:#000;border:8px solid #0c0c0d;box-shadow:0 0 0 1.5px rgb(140 140 145/.55),0 40px 80px -30px rgb(0 0 0/.55)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:0 0}
+.phone--back{margin-top:12vh}
+.wide{justify-items:center;text-align:center;gap:44px;align-content:end;padding-bottom:0}
+.mac{width:min(1240px,100%);border-radius:18px 18px 0 0;overflow:hidden;border:10px solid #0c0c0d;border-bottom:0;box-shadow:0 0 0 1.5px rgb(140 140 145/.5),0 -20px 80px -30px rgb(0 0 0/.5)}
+.mac img{width:100%}
+.keep{gap:56px}
+.keep__cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.keep__cols p{color:var(--dim);font-size:clamp(18px,1.4vw,22px)}.keep__cols p+p{margin-top:12px}.keep__cols b{color:var(--ink);font-weight:600}
+.end{gap:18px}
+.end>*{max-width:min(48%,720px)}.end>img{max-width:none}.end>.fine{margin-top:6px;max-width:min(38%,540px)}.end>div{margin-bottom:28px}
+.go{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;margin-top:34px;border-radius:16px;background:var(--accent);color:var(--on);font-weight:650;text-decoration:none}
+.go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.addr{margin-top:20px;font-size:20px;color:var(--dim)}
+.fine{font-size:15px;color:var(--dim);max-width:60em}
+.mosaic{position:absolute;inset:0;z-index:-1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;opacity:.96}
+.mosaic img{width:100%;height:100%;object-fit:cover;object-position:78% 50%}
+.cover--grid .cover__txt{max-width:900px;align-self:end}
+.cover--grid{align-content:end}
+.cover--grid::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 20%,var(--ground) 88%)}
+@media (max-width:760px){
+ .end>*,.end>.fine{max-width:none}
+ .cover,.app,.end{align-content:end;padding-bottom:max(40px,env(safe-area-inset-bottom))}
+ .cover__txt{max-width:none}
+ .cover__obj{height:62%;object-position:82% 50%;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+ .feat{grid-template-columns:1fr;padding-block:72px;gap:44px}.feat--flip .feat__txt{order:0}
+ .feat__pic{height:auto;gap:16px}.phone{height:auto;width:min(78%,300px);border-radius:40px;border-width:7px}
+ .feat__pic .phone:nth-child(2){display:none}
+ .keep__cols{grid-template-columns:1fr}
+ .wide{padding-inline:0;align-content:center;padding-block:72px}.wide h2{padding-inline:28px}.mac{border-radius:12px;border-width:5px;border-bottom-width:5px;width:calc(100% - 32px)}
+ .mosaic{grid-template-columns:repeat(2,1fr);height:70%}
+}
+@page{size:1600px 900px;margin:0}
+@media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.s{height:900px;min-height:0;width:1600px;break-after:page;break-inside:avoid}.s:last-child{break-after:auto}.feat__pic{height:900px}.phone{height:700px;box-shadow:0 0 0 1.5px #8c8c91}.phone--back{margin-top:90px}.mac{box-shadow:none}.go{margin-top:24px}}
 </style>
-
-  <link rel="stylesheet" href="css/capricorn-core.css">
-  <script src="js/vendor/gsap.min.js"></script>
-  <script src="js/vendor/ScrollTrigger.min.js"></script>
-  <script src="js/capricorn-scene.js"></script>
-  </head>
-<body>
-<div class="cap-scroll-progress" aria-hidden="true"></div>
-<div id="nav-dots"></div>
-<button id="export-btn" onclick="window.print()">⬇ Export PDF</button>
-
-<section class="slide" id="s1">
-  <div id="s1-grad"></div>
-  <span class="sparkle" style="left:15%;top:25%;animation-delay:0s">✨</span>
-  <span class="sparkle" style="left:75%;top:35%;animation-delay:.8s">💖</span>
-  <span class="sparkle" style="left:55%;top:70%;animation-delay:1.6s">🌸</span>
-  <div style="position:relative;z-index:2">
-    <div class="s1-logo reveal">🦄</div>
-    <h1 class="s1-text reveal delay-1">DeePonyCap</h1>
-    <p class="sub reveal delay-2">Every pony. One stable.</p>
-    <p class="reveal delay-3" style="color:var(--dim);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase">Scroll to explore ↓</p>
-  </div>
-</section>
-
-<section class="slide" id="s2">
-  <div style="max-width:800px;width:100%">
-    <h2 class="reveal">Collectors deserve a <span style="color:var(--accent)">stable.</span></h2>
-    <p class="sub reveal delay-1">Collectors use spreadsheets — kids can't use spreadsheets.</p>
-    <div class="cards">
-      <div class="card reveal-left delay-1"><h3>📱 Collectors use spreadsheets</h3><p>Collectors use spreadsheets — kids can't use spreadsheets.</p></div>
-      <div class="card reveal-right delay-2"><h3>🌡️ Toy apps bombard children with ads and …</h3><p>Toy apps bombard children with ads and account walls.</p></div>
-      <div class="card reveal-left delay-3"><h3>🧪 Photo collections of shelves shouldn't …</h3><p>Photo collections of shelves shouldn't upload to someone else's server.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="s3">
-  <div style="max-width:700px;width:100%">
-    <h2 class="reveal section-title" id="s3-cycler">One stable. Every pony.</h2>
-    <p class="sub reveal delay-2" style="color:var(--pink);font-weight:700">Collectors deserve magic — not another grid.</p>
-  </div>
-</section>
-
-<section class="slide" id="s4">
-  <div style="max-width:720px;width:100%">
-    <div class="reveal" style="font-size:clamp(1.2rem,3vw,1.8rem);font-weight:700;line-height:1.5;margin-bottom:.75rem">What if your collection lived in a <span style="color:var(--pink)">sparkly Stable</span>?</div>
-    <div class="reveal delay-2" style="font-size:clamp(1.2rem,3vw,1.8rem);font-weight:700;line-height:1.5;margin-bottom:.75rem">What if wishlists had <span style="color:var(--yellow)">priority borders</span> — not sticky notes?</div>
-    <div class="reveal delay-3" style="font-size:clamp(1.2rem,3vw,1.8rem);font-weight:700;line-height:1.5">What if anniversaries <span style="color:var(--purple)">surprised you</span> every year?</div>
-  </div>
-</section>
-
-<section class="slide" id="s5">
-  <div style="max-width:800px;width:100%">
-    <div class="reveal" style="font-size:4rem;margin-bottom:.5rem">🦄</div>
-    <h1 class="reveal delay-1" style="font-size:clamp(3rem,10vw,6rem)">DeePonyCap</h1>
-    <p class="sub reveal delay-2">Sparkly · Offline-first · Child-safe · No account</p>
-    <div class="badges reveal delay-3">
-      <span class="badge">✨ PWA</span><span class="badge">🔒 Private</span><span class="badge">📴 Offline</span><span class="badge">👶 Kid-friendly</span>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="s6">
-  <div style="max-width:900px;width:100%">
-    <h2 class="reveal section-title">Simple by design.</h2>
-    <div class="steps">
-      <div class="step reveal-left delay-1"><div class="step-num">01</div><div style="font-size:1.8rem">📷</div><h3>Add</h3><p>Tap + · photo · name · generation · shelf</p></div>
-      <div class="step reveal delay-2"><div class="step-num">02</div><div style="font-size:1.8rem">💖</div><h3>Wish</h3><p>Must / Want / Someday priority borders</p></div>
-      <div class="step reveal-right delay-3"><div class="step-num">03</div><div style="font-size:1.8rem">✨</div><h3>Celebrate</h3><p>Stats bubbles · achievements · anniversaries</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="s7">
-  <div style="max-width:900px;width:100%">
-    <h2 class="reveal section-title">Your Stable at a glance.</h2>
-    <div class="phone reveal-scale delay-1" style="margin-bottom:1.5rem">
-      <div class="phone-h">🦄 Stable</div>
-      <div class="phone-b"><img class="deck-shot" src="https://shamikhahmed.github.io/assets/screenshots/deeponycap-2.png" alt="DeePonyCap stable home screen" width="280" height="606" loading="lazy" decoding="async"></div>
-        <div class="big-num">47</div>
-        <div style="text-align:center;font-size:10px;font-weight:700;color:#6B7280">ponies in your Stable</div>
-        <div class="rainbow"><span class="g1" style="flex:1"></span><span class="g2" style="flex:1"></span><span class="g3" style="flex:1"></span><span class="g4" style="flex:1"></span><span class="g5" style="flex:1"></span></div>
-        <div style="background:#FFE5F0;border-radius:10px;padding:8px;font-size:9px;font-weight:700;margin-top:6px">🎂 Midnight Bloom — 3-year anniversary today!</div>
-        <div class="mock-fab">+</div>
-      </div>
-    </div>
-    <p class="sub reveal delay-2">Pony counter · generation rainbow · anniversary banner · floating + FAB</p>
-  </div>
-</section>
-
-<section class="slide" id="s8">
-  <div style="max-width:900px;width:100%">
-    <h2 class="reveal section-title">Five generations. One app.</h2>
-    <div class="badges reveal delay-1" style="margin-bottom:1.5rem">
-      <span class="gen-pill g1">Series 1</span><span class="gen-pill g2">Series 2</span><span class="gen-pill g3">Series 3</span>
-      <span class="gen-pill g4">Series 4</span><span class="gen-pill g5">Series 5</span>
-    </div>
-    <div class="cards">
-      <div class="card reveal delay-1"><h3>Series 1–Series 5 catalog</h3><p>All five generations, organized the way collectors actually think about them.</p></div>
-      <div class="card reveal delay-2"><h3>Photo shelves</h3><p>Photos of their shelf stay on the device. Never uploaded anywhere.</p></div>
-      <div class="card reveal delay-3"><h3>Wishlist tiers</h3><p>Want, need, grail. No links to buy, no dark patterns — just the list.</p></div>
-      <div class="card reveal delay-4"><h3>Achievement bubbles</h3><p>Earn achievements for collecting. No streak guilt, no pressure.</p></div>
-    </div>
-</div>
-  </div>
-</section>
-
-<section class="slide" id="s9">
-  <div style="max-width:800px;width:100%">
-    <h2 class="reveal section-title">Wishlist with feeling.</h2>
-    <div class="phone reveal delay-1" style="margin-bottom:1.5rem">
-      <div class="phone-h">⭐ Wishlist</div>
-      <div class="phone-b" style="min-height:220px"><img class="deck-shot" src="https://shamikhahmed.github.io/assets/screenshots/deeponycap-4.png" alt="DeePonyCap Series 1–Series 5 collection" width="280" height="606" loading="lazy" decoding="async"></div>
-        <div class="wish want">River Soft Series 3</div>
-        <div class="wish someday">Lumen Quill Series 4</div>
-        <div class="mock-fab">+</div>
-      </div>
-    </div>
-    <div class="badges reveal delay-2">
-      <span class="badge" style="border-color:#F87171">Must — red</span>
-      <span class="badge" style="border-color:var(--yellow)">Want — yellow</span>
-      <span class="badge" style="border-color:var(--mint)">Someday — mint</span>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="s10">
-  <div style="max-width:800px;width:100%">
-    <h2 class="reveal section-title">Shelves & Stats.</h2>
-    <div class="cards">
-      <div class="card reveal-left delay-1"><h3>📚 Pink Shelf · Box 3</h3><p>Physical locations — assign from edit screen, browse in Shelves tab.</p></div>
-      <div class="card reveal-right delay-2"><h3>🫧 Bubble chart</h3><p>Visual breakdown by generation — sizes reflect collection share.</p></div>
-      <div class="card reveal-left delay-3"><h3>🏆 Achievements</h3><p>First 10 · Gen Master · variety milestones.</p></div>
-      <div class="card reveal-right delay-4"><h3>📊 Health score</h3><p>Completeness per generation checklist.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="s11">
-  <div style="max-width:800px;width:100%">
-    <h2 class="reveal section-title">Three modes. One aesthetic.</h2>
-    <div class="cards">
-      <div class="card reveal delay-1"><h3>🌸 Default</h3><p>Pink #FFF5F8 wonderland — child-friendly, large taps, sparkles.</p></div>
-      <div class="card reveal delay-2"><h3>💜 Collector</h3><p>Deeper purple #6D28D9 — easier on eyes for long sessions.</p></div>
-      <div class="card reveal delay-3"><h3>🌙 Dark</h3><p>Bedtime cataloguing with dark cards.</p></div>
-    </div>
-    <div class="trust reveal delay-4">All data in localStorage. No accounts. No cloud. Photos stay on your device. Parents stay in control.</div>
-  </div>
-</section>
-
-<section class="slide" id="s12">
-  <div style="max-width:800px;width:100%">
-    <h2 class="reveal section-title">Built for collectors who believe in magic.</h2>
-    <div class="persona-grid">
-      <div class="card reveal-left delay-1"><h3>🧒 Young collectors</h3><p>Joyful UI, offline, no ads or chat.</p></div>
-      <div class="card reveal-right delay-2"><h3>👩 Parents</h3><p>Track collections without spreadsheets.</p></div>
-      <div class="card reveal-left delay-3"><h3>🦄 pony figures fans Series 1–Series 5</h3><p>Every generation in one sparkly home.</p></div>
-      <div class="card reveal-right delay-4"><h3>📚 Serious cataloguers</h3><p>Collector mode for marathon sorting.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="s-photos">
-  <div style="max-width:900px;width:100%">
-    <h2 class="reveal">Photos that scale</h2>
-    <p class="sub reveal delay-1">IndexedDB photo vault — metadata in localStorage, images offline in IDB</p>
-    <div class="grid-2 reveal delay-2" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:left;margin-top:24px">
-      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(196,54,122,.25);border-radius:16px;padding:20px">
-        <div style="font-weight:700;margin-bottom:6px">5 photos per pony</div>
-        <div style="font-size:.85rem;color:var(--dim);line-height:1.6">Compress on import, primary photo star, gallery in detail sheet.</div>
-      </div>
-      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(196,54,122,.25);border-radius:16px;padding:20px">
-        <div style="font-weight:700;margin-bottom:6px">Collector mode</div>
-        <div style="font-size:.85rem;color:var(--dim);line-height:1.6">Values, wishlist, CSV export, share card — kid-safe, ad-free.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="s-offline">
-  <div style="max-width:800px;width:100%">
-    <h2 class="reveal">Offline stable</h2>
-    <p class="sub reveal delay-1">Service worker precaches shell + pony DB — works on flights and at toy fairs</p>
-    <div class="reveal delay-2" style="margin-top:20px;font-size:.9rem;color:var(--dim)">v3.9.10 · IndexedDB photos · PWA install · no account</div>
-  </div>
-</section>
-
-<section class="slide" id="s-parents">
-  <div style="max-width:800px;width:100%">
-    <h2 class="reveal section-title">Parent & child safety</h2>
-    <p class="sub reveal delay-1">privacy-minded design — no accounts, no chat, no ads, no analytics SDKs</p>
-    <div class="cards reveal delay-2">
-      <div class="card"><h3>🔒 Local only</h3><p>Photos in IndexedDB on device — never uploaded to our servers (there aren't any).</p></div>
-      <div class="card"><h3>👪 Shared iPad</h3><p>Parents control exports; no social features or stranger contact.</p></div>
-      <div class="card"><h3>🌙 Bedtime mode</h3><p>Dark theme for low-light cataloguing without overstimulation.</p></div>
-      <div class="card"><h3>📋 PRIVACY.md</h3><p>Plain-language policy at privacy.html — no legalese wall.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="s-backup">
-  <div style="max-width:900px;width:100%">
-    <h2 class="reveal">Backup & portability</h2>
-    <p class="sub reveal delay-1">`.deepony` JSON export · CSV for spreadsheets · import merges safely</p>
-    <div class="cards reveal delay-2">
-      <div class="card"><h3>💾 Full backup</h3><p>Metadata + photo refs — move to new iPhone in one import.</p></div>
-      <div class="card"><h3>🗜️ Compress</h3><p>One-tap photo compression when storage bar hits 70%.</p></div>
-      <div class="card"><h3>📊 CSV export</h3><p>Share collection list with parents — no photos in CSV.</p></div>
-      <div class="card"><h3>🔄 v1 migration</h3><p>Automatic upgrade from deePonyOS_v1 localStorage.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="s-market">
-  <div style="max-width:800px;width:100%">
-    <h2 class="reveal section-title">Collector market opportunity</h2>
-    <p class="sub reveal delay-1">pony figures alone spans 40+ years · Series 1–Series 5 · cross-generational households</p>
-    <div class="cards reveal delay-2">
-      <div class="card"><h3>🦄 Niche depth</h3><p>Generic collection apps fail on generation taxonomy — we ship Series 1–Series 5 chips native.</p></div>
-      <div class="card"><h3>👶 Kid UX</h3><p>Large taps, sparkles, achievements — competitors are spreadsheet-first.</p></div>
-      <div class="card"><h3>📴 Toy fairs</h3><p>Offline PWA works in convention halls with no signal.</p></div>
-      <div class="card"><h3>🎁 Gift market</h3><p>Parents gifting collections need safe, ad-free tooling — not Facebook groups.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="s-roadmap">
-  <div style="max-width:800px;width:100%">
-    <h2 class="reveal section-title">Roadmap</h2>
-    <div class="steps reveal delay-1">
-      <div class="step"><div class="step-num">✓</div><h3>v2.2</h3><p>IndexedDB photos · stats bubbles · achievements</p></div>
-      <div class="step"><div class="step-num">→</div><h3>Capacitor</h3><p>Native camera roll picker · TestFlight</p></div>
-      <div class="step"><div class="step-num">→</div><h3>Share card</h3><p>PNG wishlist for birthdays — generated on-device</p></div>
-    </div>
-    <p class="sub reveal delay-2" style="margin-top:1rem;font-size:.85rem">Not affiliated with toy companies — fan tool with clear disclaimer in APP_STORE.md.</p>
-  </div>
-</section>
-
-<section class="slide" id="s-family">
-  <div style="max-width:800px;width:100%">
-    <h2 class="reveal section-title">OS family context</h2>
-    <p class="sub reveal delay-1">DeePonyCap proves Shamikh Ahmed ships delightful offline PWAs across demographics</p>
-    <div class="badges reveal delay-2">
-      <span class="badge">VaultCap</span><span class="badge">PulseCap</span><span class="badge">PrismCap</span>
-      <span class="badge">SteadyCap</span><span class="badge">LedgerCap</span><span class="badge">DeePonyCap ✨</span>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="s13">
-  <div style="max-width:700px;width:100%">
-    <div style="width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--purple));
-      display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800;margin:0 auto 1.5rem;
-      box-shadow:0 0 40px rgba(196,54,122,.3)" class="reveal">SA</div>
-    <h2 class="reveal delay-1">Shamikh Ahmed</h2>
-    <p class="sub reveal delay-2" style="font-style:italic;border-left:3px solid var(--pink);padding-left:16px;text-align:left">
-      "I built DeePonyCap because collectors deserve a magical home for their ponies — not another spreadsheet with ads."
-    </p>
-    <p class="sub reveal delay-3" style="font-size:.9rem">Part of the OS family · VaultCap · PulseCap · LedgerCap</p>
-  </div>
-</section>
-
-<section class="slide" id="s-biz">
-  <div style="max-width:820px;width:100%;position:relative">
-    <div class="overline reveal">Business model</div>
-    <h2 class="reveal delay-1">Child-safe · <span style="color:#C4367A">parent-trusted</span></h2>
-    <p class="sub reveal delay-2">No ads · No social · No cloud catalog — parents control what stays on-device.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:24px" class="reveal delay-3">
-      <div style="padding:18px;background:rgba(255,255,255,.04);border:1px solid rgba(196,54,122,.2);border-radius:14px"><h3 style="margin-bottom:8px">Free collector</h3><p style="font-size:.88rem;opacity:.7">Series 1–Series 5 catalog, wishlist, photo shelves offline.</p></div>
-      <div style="padding:18px;background:rgba(255,255,255,.04);border:1px solid rgba(196,54,122,.2);border-radius:14px"><h3 style="margin-bottom:8px">Pro shelves</h3><p style="font-size:.88rem;opacity:.7">Unlimited IndexedDB photos, export, print layouts.</p></div>
-      <div style="padding:18px;background:rgba(255,255,255,.04);border:1px solid rgba(196,54,122,.2);border-radius:14px"><h3 style="margin-bottom:8px">Family bundle</h3><p style="font-size:.88rem;opacity:.7">Capricorn six-app subscription for households.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="s-roadmap-b">
-  <div style="max-width:820px;width:100%;position:relative">
-    <div class="overline reveal">Roadmap</div>
-    <h2 class="reveal delay-1">Sparkle that <span style="color:#C4367A">scales</span></h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:22px" class="reveal delay-2">
-      <div style="padding:14px;border-radius:12px;background:rgba(196,54,122,.08);border:1px solid rgba(196,54,122,.2)"><strong>Shipped</strong><br><span style="font-size:.85rem;opacity:.75">18-pony demo, achievements, pink dark theme</span></div>
-      <div style="padding:14px;border-radius:12px;background:rgba(196,54,122,.08);border:1px solid rgba(196,54,122,.2)"><strong>Next</strong><br><span style="font-size:.85rem;opacity:.75">Series 4 photo import, trade wishlist, iPad layout</span></div>
-      <div style="padding:14px;border-radius:12px;background:rgba(196,54,122,.08);border:1px solid rgba(196,54,122,.2)"><strong>Future</strong><br><span style="font-size:.85rem;opacity:.75">Parent dashboard (local-only), print shelf cards</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="s14">
-  <div style="max-width:800px;width:100%;position:relative">
-    <div id="s14-grad" style="position:absolute;inset:-72px -40px;background:radial-gradient(ellipse 80% 80% at 50% 50%,rgba(196,54,122,.15) 0%,transparent 70%);pointer-events:none"></div>
-    <h1 class="reveal" style="font-size:clamp(2.5rem,8vw,5rem);position:relative">Your Stable awaits ✨</h1>
-    <p class="sub reveal delay-1" style="position:relative">Sparkly. Private. Offline. Yours.</p>
-    <div class="btn-row reveal delay-2" style="position:relative">
-      <a class="btn btn-p" href="https://shamikhahmed.github.io/DeePonyCap/" target="_blank" rel="noopener">🦄 Open DeePonyCap</a>
-      <a class="btn btn-s" href="presentation.html">📊 Presentation</a>
-      <a class="btn btn-s" href="landing.html">🌐 Landing</a>
-      <a class="btn btn-s" href="privacy.html">🔒 Privacy</a>
-    </div>
-    <div class="qr-section reveal delay-3">
-      <div class="qr-box">
-        <img src="assets/qr-deeponycap.png" width="148" height="148" alt="QR code — open DeePonyCap on your phone" decoding="async">
-      </div>
-      <span class="qr-label">Scan to open on your phone</span>
-    </div>
-    <p class="reveal delay-3" style="margin-top:2.5rem;font-size:.75rem;color:var(--dim);position:relative">© 2026 Shamikh Ahmed · shamikhahmed.github.io/DeePonyCap</p>
-  </div>
-</section>
-
-<script>
-const slides=document.querySelectorAll('.slide'),navDots=document.getElementById('nav-dots');
-let currentSlide=0;
-slides.forEach((_,i)=>{const d=document.createElement('button');d.className='nav-dot'+(i===0?' active':'');d.onclick=()=>slides[i].scrollIntoView({behavior:'smooth'});navDots.appendChild(d)});
-function updateDots(){let idx=0;slides.forEach((s,i)=>{if(Math.abs(s.getBoundingClientRect().top)<innerHeight/2)idx=i});currentSlide=idx;navDots.querySelectorAll('.nav-dot').forEach((d,i)=>d.classList.toggle('active',i===idx))}
-addEventListener('scroll',updateDots,{passive:true});
-document.addEventListener('keydown',e=>{
-  if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();if(currentSlide<slides.length-1)slides[currentSlide+1].scrollIntoView({behavior:'smooth'})}
-  if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();if(currentSlide>0)slides[currentSlide-1].scrollIntoView({behavior:'smooth'})}
-});
-let ty=0;addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
-addEventListener('touchend',e=>{const dy=ty-e.changedTouches[0].clientY;if(Math.abs(dy)>50){if(dy>0&&currentSlide<slides.length-1)slides[currentSlide+1].scrollIntoView({behavior:'smooth'});else if(dy<0&&currentSlide>0)slides[currentSlide-1].scrollIntoView({behavior:'smooth'})}},{passive:true});
-const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.15});
-document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>obs.observe(el));
-const cyclerTexts=['Spreadsheets don\'t sparkle.','Camera rolls aren\'t catalogues.','Notes apps forget anniversaries.','Collectors deserve magic.'];
-let ci=0,cyclerOn=false;
-const secObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.target.id==='s3'&&!cyclerOn){cyclerOn=true;setInterval(()=>{const el=document.getElementById('s3-cycler');if(!el)return;el.style.opacity='0';setTimeout(()=>{ci=(ci+1)%cyclerTexts.length;el.textContent=cyclerTexts[ci];el.style.opacity='1'},400)},2500)}}),{threshold:.3});
-slides.forEach(s=>secObs.observe(s));
-setTimeout(()=>document.querySelectorAll('#s1 .reveal').forEach(el=>el.classList.add('visible')),100);
+</head>
+<body class="light">
+<main><section class="s cover"><img class="cover__obj" src="assets/pitch/object.webp" alt="A pink toy pony with a gold horn"><div class="cover__txt"><p class="name">DeePonyCap</p><h1>Every little one has a home.</h1><p class="lead">Track your collection, shelves and wishlist.</p></div></section>
+<section class="s say"><p>You are in the shop. You think you already own that one. You are not sure.</p></section>
+<section class="s feat"><div class="feat__txt"><h2>The whole stable in your pocket.</h2><p>Photos, series and condition for every figure, sorted the way you keep them.</p></div><div class="feat__pic"><figure class="phone "><img src="assets/pitch/1.webp" alt="DeePonyCap: The whole stable in your pocket." loading="lazy" decoding="async"></figure></div></section>
+<section class="s feat feat--flip"><div class="feat__txt"><h2>Know which shelf.</h2><p>Draw your shelves once and it remembers who lives where. Keep the wishlist beside it.</p></div><div class="feat__pic"><figure class="phone "><img src="assets/pitch/2.webp" alt="DeePonyCap: Know which shelf." loading="lazy" decoding="async"></figure><figure class="phone phone--back"><img src="assets/pitch/3.webp" alt="DeePonyCap: Know which shelf." loading="lazy" decoding="async"></figure></div></section>
+<section class="s feat"><div class="feat__txt"><h2>See what you have built.</h2><p>Counts, value and gaps in each series. Take it all out as a spreadsheet whenever you like.</p></div><div class="feat__pic"><figure class="phone "><img src="assets/pitch/4.webp" alt="DeePonyCap: See what you have built." loading="lazy" decoding="async"></figure></div></section>
+<section class="s keep"><h2>Yours, and only yours.</h2><div class="keep__cols"><div><h3>Stays on your device</h3><p>Your catalog, series, shelf photos, wishlist and backups.</p></div><div><h3>May leave it</h3><p><b>Nothing.</b> Photos stay in this browser’s storage on your device.</p></div><div><h3>Never</h3><p>No adverts, no trackers, no account.</p></div></div></section>
+<section class="s end"><img class="cover__obj" src="assets/pitch/object.webp" alt="" loading="lazy"><div><h2>Open it now.</h2><p class="lead">Free, no account. Add it to your Home Screen and it works offline.</p><p><a class="go" href="./">Open DeePonyCap</a></p><p class="addr">shamikhahmed.github.io/DeePonyCap</p></div><p class="fine">DeePonyCap is an independent collection tracker and isn't affiliated with or endorsed by any toy company.</p><p class="fine">Pictures show made-up sample data. © 2026 Capricorn Systems, Karachi.</p></section></main>
+<script>(function(){
+  var s=[].slice.call(document.querySelectorAll('.s'));
+  function go(d){var y=scrollY+innerHeight/2,i=s.findIndex(function(e){return e.offsetTop+e.offsetHeight>y});i=Math.max(0,Math.min(s.length-1,(i<0?s.length-1:i)+d));s[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey||/^(A|BUTTON|INPUT)$/.test(e.target.tagName)&&e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+    if(['ArrowRight','ArrowDown','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();go(1)}else if(['ArrowLeft','ArrowUp','PageUp'].indexOf(e.key)>-1){e.preventDefault();go(-1)}});
+})();
 </script>
-
-  <script src="js/vendor/gsap.min.js"></script>
-  <script src="js/vendor/ScrollTrigger.min.js"></script>
-  <script src="js/capricorn-scene.js"></script>
-  <script src="js/capricorn-pitch.js"></script>
-<p class="anim" style="margin-top:18px;font-size:14px"><a href="https://shamikhahmed.github.io/apps/deeponycap/" style="color:inherit">Example stories · DeePonyCap</a> · <a href="https://shamikhahmed.github.io/stories/" style="color:inherit">All examples</a></p>
 </body>
 </html>

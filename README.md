@@ -1,14 +1,19 @@
-<!-- gallery-regen: 2026-11-26 DeePonyCap Wave 2 -->
-
-Track your collection, shelves and wishlist.
-
+<!-- capricorn:top (written by capricorn-lab/scripts/sync-docs.mjs) -->
 # DeePonyCap
 
-Offline PWA by Capricorn Systems. Photos, shelves, wishlist and series logs stay on your device.
+**Every little one has a home.** Track your collection, shelves and wishlist.
 
-**Version:** 4.1.1 · **SW cache:** `deeponycap-v402` · **Live:** https://shamikhahmed.github.io/DeePonyCap/
+![A pink toy pony with a gold horn](assets/pitch/object.webp)
 
-Design: Apple HIG–aligned shell (`DESIGN.md`) with tint derived from the user’s accent theme.
+**Version:** 4.1.2 · [Open DeePonyCap](https://shamikhahmed.github.io/DeePonyCap/) · [Presentation](https://shamikhahmed.github.io/DeePonyCap/pitch.html) · [Example days](https://shamikhahmed.github.io/apps/deeponycap/)
+
+<p><img src="assets/pitch/1.webp" alt="The whole stable in your pocket." width="200"> <img src="assets/pitch/2.webp" alt="Know which shelf." width="200"> <img src="assets/pitch/3.webp" alt="Know which shelf." width="200"> <img src="assets/pitch/4.webp" alt="See what you have built." width="200"></p>
+
+Pictures show made-up sample data.
+
+DeePonyCap is an independent collection tracker and isn't affiliated with or endorsed by any toy company.
+
+<!-- /capricorn:top -->
 
 ## Run
 
